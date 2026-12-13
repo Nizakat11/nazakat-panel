@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>nbbet.io</title>
+<style>
+:root{--line:#cbd5e1;--text:#1e293b;--muted:#64748b;--mg:#1f6f43;--mg2:#16a34a;--amber:#f59e0b;--sky:#0284c7;--red:#dc2626;--back:#29a8df;--lay:#f398a8}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);min-height:100vh}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.login-shell{min-height:100vh;background:radial-gradient(circle at top,#273444,#161c24);display:flex;align-items:center;justify-content:center;padding:18px}
+.login-card{width:100%;max-width:390px;border-radius:16px;padding:26px 22px;background:linear-gradient(180deg,#3c789c,#244866 55%,#193147);color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.logo{width:80px;height:80px;border-radius:50%;background:#6ee7d8;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;border:3px solid rgba(255,255,255,.35);font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:32px;color:#162332}
+.lfield{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.45);padding:8px 4px;margin-bottom:14px}
+.lfield input{width:100%;background:none;border:0;outline:0;color:#fff;font-size:15px}
+.lfield input::placeholder{color:rgba(255,255,255,.85)}
+.lbtn{width:100%;margin-top:8px;padding:12px;border-radius:999px;border:0;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(180deg,#5d8da8,#284c66);cursor:pointer}
+.mbar{background:var(--mg);color:#fff;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:30}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:800;white-space:nowrap}
+.pbar{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:30}
+.pbar-top{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid #f1f5f9;font-size:13px}
+.pbar-bal{display:flex;justify-content:flex-end;gap:8px;padding:6px 12px 9px;font-size:13px;font-weight:800;flex-wrap:wrap}
+.pm{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px}
+.wrap{max-width:980px;margin:0 auto;padding:10px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:14px;margin-bottom:12px}
+.ctitle{font-size:15px;font-weight:800;margin:0 0 12px}.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rbtn{background:#fff;color:var(--mg2);border:1px solid var(--line);border-radius:4px;padding:9px 8px;font-size:13px;font-weight:700;cursor:pointer}
+.rbtn.active{background:var(--mg2);color:#fff;border-color:var(--mg2)}
+.btn{border:0;border-radius:4px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn-g{background:var(--mg2);color:#fff}.btn-w{background:#fff;color:var(--text);border:1px solid var(--line)}.btn-s{background:var(--sky);color:#fff}.btn-r{background:var(--red);color:#fff}.btn-a{background:var(--amber);color:#fff}
+.sq{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:3px;font-weight:800;font-size:12px;border:0;cursor:pointer}
+.sq-c{background:var(--amber);color:#fff}.sq-e,.sq-a{background:var(--mg2);color:#fff}.sq-l{background:#38bdf8;color:#fff}.sq-d{background:#fff;color:var(--red);border:1px solid #fca5a5}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #e2e8f0;border-radius:4px;margin-bottom:12px;overflow-x:auto}
+.scell{padding:8px 10px;border-right:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}.slbl{font-size:12px;font-weight:800;color:#334155}.sval{font-size:14px;font-weight:800;color:var(--mg2);margin-top:4px}.sval.neg{color:var(--red)}
+table.ctbl{width:100%;border-collapse:collapse;font-size:13px}.ctbl th,.ctbl td{padding:9px 8px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+.fbox{border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:12px}.fbox label{display:block;font-size:14px;font-weight:600;margin:8px 0 5px}
+.fbox input{width:100%;border:1px solid var(--line);border-radius:5px;padding:9px 11px;font-size:14px}
+.lcard{border:1px solid #e2e8f0;border-radius:6px;padding:10px;margin-bottom:8px;font-size:13px}
+.gcard{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.mhead,.mrow{display:grid;grid-template-columns:1fr 74px 74px}.mhead{background:#f8fafc;border-bottom:1px solid #e2e8f0;font-size:11px;font-weight:900;align-items:center}
+.mhead>div{padding:7px 8px;text-align:center}.mhead>div:first-child{text-align:left}.mrow{border-bottom:1px solid #e2e8f0}
+.bbox,.lbox{color:#fff;border:1px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:6px 4px;font-weight:900}
+.bbox{background:var(--back)}.lbox{background:var(--lay)}
+.cbox{border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px}.cbox .l{font-size:11px;font-weight:800;color:#475569}
+.cards{display:flex;gap:7px;flex-wrap:wrap;align-items:center;min-height:76px;padding:4px 0}
+.tcard{width:52px;height:74px;background:#fff;color:#0f172a;border-radius:7px;border:1px solid var(--line);padding:4px 5px;display:flex;flex-direction:column;justify-content:space-between;font-weight:900;box-shadow:0 2px 6px rgba(15,23,42,.1)}
+.tcard.red{color:var(--red)}.tcard .s{font-size:20px;text-align:center;line-height:1}.tcard .b{font-size:10px;text-align:right;line-height:1}
+.patti{padding:10px 14px;border-radius:10px;font-weight:800;font-size:13px;margin-top:8px}.win{background:rgba(22,163,74,.14);border:1.5px solid rgba(22,163,74,.65);color:#14532d}.loss{background:rgba(220,38,38,.2);border:1.5px solid rgba(220,38,38,.75);color:#7f1d1d}.info{background:#f1f5f9;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div id="loginView" class="login-shell"><div class="login-card">
+  <div class="logo">NB</div>
+  <div style="text-align:center;margin-bottom:18px"><div style="font-size:18px;font-weight:800">NB BET • nbbet.io</div><div style="font-size:12px;opacity:.85">Master & Bettor Login</div></div>
+  <div class="lfield"><span>👤</span><input id="loginUser" placeholder="Username" autocomplete="off"/></div>
+  <div class="lfield"><span>🔒</span><input id="loginPass" type="password" placeholder="Password"/></div>
+  <button type="button" class="lbtn" onclick="doLogin()">Login</button>
+  <div style="margin-top:12px;text-align:center"><button type="button" style="background:none;border:0;color:#bae6fd;font-size:12px;text-decoration:underline;cursor:pointer" onclick="toggleRecoveryBox()">Forgot / Reset Master Password</button></div>
+  <div id="recoveryBox" class="hidden" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2)">
+    <input id="recoveryKeyInput" type="password" placeholder="Enter recovery key" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);width:100%;padding:8px 10px;border-radius:6px;margin-bottom:8px"/>
+    <button type="button" class="lbtn" style="font-size:13px;padding:9px" onclick="recoverMasterPassword()">Reset Master Password</button>
+    <div id="recoveryMsg" style="font-size:12px;margin-top:6px"></div>
+  </div>
+  <div id="loginMsg" style="color:#fecaca;font-size:13px;margin-top:10px;text-align:center"></div>
+</div></div>
+
+<div id="masterShell" class="hidden">
+  <div class="mbar">
+    <div class="row"><span style="font-size:18px">≡</span><b style="font-size:15px" id="masterHeaderTitle"></b></div>
+    <div class="row"><span class="badge" id="masterHeaderBal"></span><button type="button" class="btn btn-w" style="padding:5px 9px;font-size:11px" onclick="logout()">Logout</button></div>
+  </div>
+  <div class="wrap">
+    <div class="card"><div class="ctitle">Report Type</div><div class="rgrid" id="repGrid"></div><div id="reportOutputBox" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:13px"></div></div>
+    <div class="card"><div class="ctitle">Search-Users</div><div class="row"><input id="searchUserInput" placeholder="Username" oninput="renderClientsList()" style="flex:1;min-width:170px;border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-size:14px"/><button type="button" class="btn btn-g" onclick="renderClientsList()">🔍 Search</button></div></div>
+    <div class="card"><div class="ctitle" id="clientsListHeading"></div>
+      <div class="row" style="margin-bottom:10px">
+        <button type="button" class="btn btn-g" onclick="toggleMasterBox('masterToolsBox')">+ Deposit Funds (Master)</button>
+        <button type="button" class="btn btn-g" onclick="openUserForm(null)">New User</button>
+        <button type="button" class="btn btn-g" onclick="showLedger(null)">☰ Account Ledger</button>
+      </div>
+      <div id="masterNoticeBox" class="hidden" style="margin-bottom:10px;padding:8px 12px;border-radius:6px;background:#ecfdf5;border:1px solid #86efac;color:#14532d;font-size:13px;font-weight:700"></div>
+      <div class="sgrid">
+        <div class="scell"><div class="slbl">Credit Received</div><div class="sval" id="sumCreditRec"></div></div>
+        <div class="scell"><div class="slbl">Credit Remaining</div><div class="sval" id="sumCreditRem"></div></div>
+        <div class="scell"><div class="slbl">Cash</div><div class="sval" id="sumCash"></div></div>
+        <div class="scell"><div class="slbl">P/L Downline</div><div class="sval" id="sumPnlDown"></div></div>
+        <div class="scell"><div class="slbl">Balance UpLine</div><div class="sval" id="sumBalUp"></div></div>
+        <div class="scell"><div class="slbl">Users</div><div class="sval" id="sumUsersCount" style="color:#1e293b"></div></div>
+        <div class="scell" style="grid-column:span 2"><div class="slbl">Sync Mode</div><div class="sval" style="font-size:12px;color:#0284c7" id="masterSyncStatus"></div></div>
+      </div>
+      <div class="row" style="gap:10px;margin:10px 0 12px;font-size:13px">
+        <span><button type="button" class="sq sq-c">C</button> Cash / Credit</span><span><button type="button" class="sq sq-e">✎</button> Edit</span>
+        <span><button type="button" class="sq sq-l">L</button> Ledger</span><span><button type="button" class="sq sq-a">A</button> Active</span><span><button type="button" class="sq sq-d">D</button> InActive</span>
+      </div>
+      <div id="userFormBox" class="fbox hidden">
+        <div class="row" style="justify-content:space-between"><b id="userFormTitle">New User</b><button type="button" class="btn btn-w" style="padding:4px 8px;font-size:12px" onclick="closeUserForm()">Close</button></div>
+        <label>Username (letters, numbers, @ . _ -)</label><input id="formUsername"/>
+        <label>Password <span class="muted" id="formPassHint"></span></label><input id="formPassword"/>
+        <label id="formBalLabel">Opening Credit / Balance</label><input id="formOpeningBal" type="number" value="1000" min="0" step="any"/>
+        <div class="row" style="margin-top:10px"><button type="button" class="btn btn-g" onclick="saveUserForm()">Submit</button><button type="button" class="btn btn-w" onclick="closeUserForm()">Cancel</button></div>
+        <div id="userFormMsg" class="muted" style="margin-top:6px;color:var(--red);font-weight:600"></div>
+      </div>
+      <div id="cashCreditBox" class="fbox hidden">
+        <div class="row" style="justify-content:space-between"><b id="ccTitle"></b><button type="button" class="btn btn-w" style="padding:4px 8px;font-size:12px" onclick="closeCashCreditBox()">Close</button></div>
+        <label>Amount</label><input id="ccAmount" type="number" value="500" min="0.01" step="any"/>
+        <div class="row" style="margin-top:8px"><button type="button" class="btn btn-g" onclick="applyClientCashCredit('DEPOSIT')">+ Deposit Cash/Credit</button><button type="button" class="btn btn-r" onclick="applyClientCashCredit('WITHDRAW')">- Withdraw Cash/Credit</button></div>
+        <div id="ccMsg" class="muted" style="margin-top:6px"></div>
+      </div>
+      <div id="masterToolsBox" class="fbox hidden">
+        <div class="row" style="justify-content:space-between"><b>Master Credit / Password / Real-Time DB</b><button type="button" class="btn btn-w" style="padding:4px 8px;font-size:12px" onclick="toggleMasterBox('masterToolsBox',false)">Close</button></div>
+        <label>Add Master Credit</label><div class="row"><input id="masterAddCreditInput" type="number" value="50000" min="0.01" step="any" style="flex:1"/><button type="button" class="btn btn-g" onclick="addMasterCredit()">+ Add Credit</button></div>
+        <label>Change Master Password</label><div class="row"><input id="masterNewPassInput" type="password" placeholder="New master password" style="flex:1"/><button type="button" class="btn btn-s" onclick="saveMasterPass()">Save Pass</button></div>
+        <label>Firebase Realtime DB URL</label><div class="row"><input id="fbUrlBoxInput" placeholder="https://your-project-default-rtdb.firebaseio.com" style="flex:1"/><button type="button" class="btn btn-s" onclick="saveFbUrl()">Connect</button></div>
+        <div id="masterToolsMsg" class="muted" style="margin-top:6px"></div>
+      </div>
+      <div id="ledgerBox" class="fbox hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px"><b id="ledgerTitle"></b><button type="button" class="btn btn-w" style="padding:4px 8px;font-size:12px" onclick="toggleMasterBox('ledgerBox',false)">Close</button></div>
+        <div id="ledgerItems"></div>
+      </div>
+      <div style="overflow-x:auto"><table class="ctbl"><thead><tr><th>Username</th><th>Balance / Credit</th><th>Actions</th></tr></thead><tbody id="clientsTbody"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<div id="playerShell" class="hidden">
+  <div class="pbar">
+    <div class="pbar-top">
+      <div class="row"><span style="width:30px;height:30px;border-radius:50%;background:#6ee7d8;color:#162332;display:inline-flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-style:italic;font-weight:900">NB</span><b>nbbet.io</b><span class="pm">PLAY MONEY</span></div>
+      <div class="row"><span class="muted" id="playerSyncBadge"></span><button type="button" class="btn btn-w" style="padding:4px 9px;font-size:12px" onclick="togglePlayerStatement()">Statement</button><button type="button" class="btn btn-w" style="padding:4px 9px;font-size:12px" onclick="logout()">Logout</button></div>
+    </div>
+    <div class="pbar-bal" id="playerBalBar"></div>
+  </div>
+  <div id="playerStatementBox" class="wrap hidden"><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><b>Account Statement</b><button type="button" class="btn btn-w" style="padding:4px 8px;font-size:12px" onclick="togglePlayerStatement(false)">Close</button></div><div id="playerStatementItems"></div></div></div>
+  <div id="playerLobbyView" class="wrap"><div class="card"><div class="ctitle">Select Game — Normal & Turbo</div><div class="grid2" id="lobbyGrid"></div></div></div>
+  <div id="singleGameView" class="hidden">
+    <div style="padding:12px;border-bottom:2px solid #e2e8f0">
+      <div class="row" style="justify-content:space-between"><div class="row"><button type="button" class="btn btn-w" style="padding:5px 10px;font-size:12px" onclick="exitGame()">← Back</button><span style="background:var(--mg2);color:#fff;font-size:11px;font-weight:900;padding:3px 9px;border-radius:4px">INPLAY</span><b id="singleGameTitle" style="font-size:16px"></b><span id="turboTagSlot"></span></div><div class="muted" id="singleCycleStatus"></div></div>
+      <div class="grid2" style="margin-top:10px">
+        <div class="cbox"><div class="l" id="leftCardLabel"></div><div class="cards" id="gameLeftCards"></div></div>
+        <div class="cbox"><div class="l" id="rightCardLabel"></div><div class="cards" id="gameRightCards"></div></div>
+        <div class="cbox" id="boardBox"><div class="l">Board</div><div class="cards" id="gameBoardCards"></div></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="mhead"><div>MATCH ODDS</div><div>BACK</div><div>LAY</div></div>
+        <div class="mrow"><div style="padding:9px 10px"><div style="font-weight:800" id="sideALabel"></div><div id="pnlA" style="font-size:13px;font-weight:900;min-height:16px"></div></div>
+          <div class="bbox" onclick="openSlip('A','BACK')"><span style="font-size:15px" id="oddBackA">-</span><span style="font-size:10px">BACK</span></div>
+          <div class="lbox" onclick="openSlip('A','LAY')"><span style="font-size:15px" id="oddLayA">-</span><span style="font-size:10px">LAY</span></div></div>
+        <div class="mrow"><div style="padding:9px 10px"><div style="font-weight:800" id="sideBLabel"></div><div id="pnlB" style="font-size:13px;font-weight:900;min-height:16px"></div></div>
+          <div class="bbox" onclick="openSlip('B','BACK')"><span style="font-size:15px" id="oddBackB">-</span><span style="font-size:10px">BACK</span></div>
+          <div class="lbox" onclick="openSlip('B','LAY')"><span style="font-size:15px" id="oddLayB">-</span><span style="font-size:10px">LAY</span></div></div>
+      </div>
+      <div class="card"><div class="muted" style="text-align:center">BACK ya LAY odds par tap karein. Tie par bet wapas.</div><div id="betsBox"></div><div id="gameResultBanner"></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="slipBack" class="hidden" style="position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:100;display:flex;align-items:flex-end;justify-content:center">
+  <div style="background:#fff;width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:14px">
+    <div id="slipHead" style="border-radius:8px;padding:10px;color:#fff;font-weight:800"></div>
+    <div class="row" style="justify-content:space-between;margin:10px 0 4px"><span class="muted">Stake</span><span id="slipInfo" class="muted"></span></div>
+    <input id="slipStake" type="number" inputmode="numeric" min="1" placeholder="Amount likhein" oninput="typeStake(this.value)" style="width:100%;font-size:24px;font-weight:900;border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-align:right"/>
+    <div class="row" style="margin:8px 0" id="slipChips"></div>
+    <div id="slipPad" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div>
+    <div id="slipMsg" class="muted" style="margin:8px 0;min-height:16px"></div>
+    <div class="row"><button type="button" class="btn btn-w" style="flex:1;justify-content:center;padding:12px" onclick="closeSlip()">Cancel</button><button type="button" class="btn btn-g" style="flex:2;justify-content:center;padding:12px" onclick="confirmSlip()">Place Bet</button></div>
+  </div>
+</div>
+
+<script>
+const BRAND="nbbet.io",DB_KEY="nb_bet_fair_v1",DEF_USER="Nazaqat@1",DEF_PASS="master123",DEF_CREDIT=200000,RECOVERY_KEY="NB-RECOVERY-2026";
+const NORMAL_MS=2000,TURBO_MS=1200,NEXT_ROUND_MS=10000;
+const r2=n=>Math.round(n*100)/100,fmt=n=>Number(r2(n)).toLocaleString(),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id),REPORTS=["Book Detail","Book Detail 2","Daily PL","Daily Report","Final Sheet","Accounts","Commission Report"];
+
+function nowStamp(){const d=new Date();return`${d.getMonth()+1}/${d.getDate()}/${d.getFullYear()} ${d.toLocaleTimeString()}`}
+function initialState(){return{domain:BRAND,masterUser:DEF_USER,masterPass:DEF_PASS,creditReceived:DEF_CREDIT,masterCash:0,firebaseUrl:"",nextId:2,
+ players:[{username:"floki00",password:"123",type:"Bettor",balance:0,pnl:0,exposure:0,active:true},{username:"Ali65700",password:"123",type:"Bettor",balance:0,pnl:0,exposure:0,active:true}],
+ ledger:[{id:1,time:nowStamp(),user:"SYSTEM",market:"NB Bet Exchange",amount:0,balance:DEF_CREDIT}]}}
+function loadLocal(){try{const raw=localStorage.getItem(DB_KEY);if(!raw)return initialState();const d=JSON.parse(raw),i=initialState();
+ const s={...i,...d,domain:BRAND,players:Array.isArray(d.players)?d.players:i.players,ledger:Array.isArray(d.ledger)?d.ledger:i.ledger};
+ s.nextId=Math.max(Number(s.nextId)||1,...s.ledger.map(x=>Number(x.id)||0)+1);return s}catch{return initialState()}}
+let state=loadLocal(),session=null,editingUser=null,ccUser=null,curReport="Accounts",activeMasterPanel=null;
+async function pushCloud(n){const b=(n.firebaseUrl||"").trim().replace(/\/+$/,"");if(!b)return;try{await fetch(`${b}/nb_bet_state.json`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(n)})}catch{}}
+async function pullCloud(){const b=(state.firebaseUrl||"").trim().replace(/\/+$/,"");if(!b)return;try{const r=await fetch(`${b}/nb_bet_state.json?t=${Date.now()}`);if(!r.ok)return;const x=await r.json();
+ if(x&&Array.isArray(x.players)){state={...initialState(),...x,domain:BRAND,firebaseUrl:b};localStorage.setItem(DB_KEY,JSON.stringify(state));syncUI()}}catch{}}
+function saveAll(c=true){localStorage.setItem(DB_KEY,JSON.stringify(state));syncUI();if(c)pushCloud(state)}
+window.addEventListener("storage",e=>{if(e.key===DB_KEY&&e.newValue){state=loadLocal();syncUI()}});
+setInterval(()=>{if(state.firebaseUrl&&!(round&&!round.done&&round.bets.length))pullCloud()},3000);
+function ledger(user,market,amount,balance){state.ledger.unshift({id:state.nextId++,time:nowStamp(),user,market,amount:r2(amount),balance:r2(balance)});if(state.ledger.length>200)state.ledger.length=200}
+const getPlayer=u=>state.players.find(p=>p.username.toLowerCase()===String(u||"").toLowerCase());
+function showMasterNotice(txt){const b=$("masterNoticeBox");if(!b)return;b.textContent=txt;b.classList.remove("hidden")}
+function syncMasterPanels(){["userFormBox","cashCreditBox","masterToolsBox","ledgerBox"].forEach(id=>{const el=$(id);if(el)el.classList.toggle("hidden",activeMasterPanel!==id)})}
+function toggleMasterBox(id,force){const next=typeof force==="boolean"?force:(activeMasterPanel!==id);activeMasterPanel=next?id:null;if(activeMasterPanel!=="userFormBox")editingUser=null;if(activeMasterPanel!=="cashCreditBox")ccUser=null;syncMasterPanels()}
+
+function toggleRecoveryBox(){$("recoveryBox").classList.toggle("hidden");$("recoveryMsg").textContent=""}
+function recoverMasterPassword(){const k=$("recoveryKeyInput").value.trim(),m=$("recoveryMsg");if(k!==RECOVERY_KEY){m.textContent="Galat recovery key.";return}state.masterPass=DEF_PASS;$("recoveryKeyInput").value="";m.textContent=`Password reset ho gaya (${DEF_PASS}).`;saveAll()}
+function doLogin(){const u=$("loginUser").value.trim(),p=$("loginPass").value,m=$("loginMsg");m.textContent="";
+ if(u===state.masterUser&&p===state.masterPass){session={role:"master",username:u};activeMasterPanel=null;$("loginView").classList.add("hidden");$("masterShell").classList.remove("hidden");$("playerShell").classList.add("hidden");syncUI();return}
+ const f=state.players.find(x=>x.username===u&&x.password===p);
+ if(f){if(f.active===false){m.textContent="Account InActive hai.";return}session={role:"player",username:f.username};$("loginView").classList.add("hidden");$("playerShell").classList.remove("hidden");$("masterShell").classList.add("hidden");exitGame();syncUI();return}
+ m.textContent="Galat Username ya Password hai."}
+function logout(){exitGame();session=null;activeMasterPanel=null;$("loginUser").value="";$("loginPass").value="";$("masterShell").classList.add("hidden");$("playerShell").classList.add("hidden");$("playerStatementBox").classList.add("hidden");$("loginView").classList.remove("hidden")}
+function renderPlayerStatement(u){const items=state.ledger.filter(x=>x.user.toLowerCase()===String(u||"").toLowerCase());
+ $("playerStatementItems").innerHTML=items.length?items.map(it=>`<div class="lcard"><div class="muted">#${it.id} • ${esc(it.time)}</div><div style="font-weight:700;color:${Number(it.amount)>=0?"#16a34a":"#dc2626"}">${esc(it.market)}</div><div>Amount: <b>${Number(it.amount)>=0?"+":""}${fmt(it.amount)}</b> | Bal: <b>${fmt(it.balance)}</b></div></div>`).join(""):`<div class="muted">Koi statement entry nahi hai.</div>`}
+function togglePlayerStatement(force){const b=$("playerStatementBox");if(!b||!session)return;const open=typeof force==="boolean"?force:b.classList.contains("hidden");b.classList.toggle("hidden",!open);if(open)renderPlayerStatement(session.username)}
+function syncUI(){if(!session)return;if(session.role==="master")renderMaster();else{const p=getPlayer(session.username)||{username:session.username,balance:0,exposure:0};
+ $("playerSyncBadge").textContent=state.firebaseUrl?"Sync: Live Cloud":"Sync: Local";
+ $("playerBalBar").innerHTML=`<span>B: ${fmt(p.balance)}</span><span>|</span><span>L: ${fmt(p.exposure||0)}</span><span>${esc(p.username)} ▾</span>`;
+ if(!$("playerStatementBox").classList.contains("hidden"))renderPlayerStatement(session.username)}}
+
+function renderMaster(){const tb=state.players.reduce((s,p)=>s+Number(p.balance||0),0),tp=state.players.reduce((s,p)=>s+Number(p.pnl||0),0),rem=Math.max(0,Number(state.creditReceived)-tb);
+ $("masterHeaderTitle").textContent=`${state.masterUser} (Master)`;$("masterHeaderBal").textContent=`Deposit: ${fmt(rem)} | B: ${fmt(tb)}`;
+ $("clientsListHeading").textContent=`${state.masterUser} - Clients List`;$("sumCreditRec").textContent=fmt(state.creditReceived);$("sumCreditRem").textContent=fmt(rem);
+ const c=$("sumCash");c.textContent=fmt(state.masterCash||0);c.classList.toggle("neg",(state.masterCash||0)<0);
+ $("sumPnlDown").textContent=fmt(tp);$("sumBalUp").textContent=fmt(tb);$("sumUsersCount").textContent=state.players.length;
+ $("masterSyncStatus").textContent=state.firebaseUrl?"Live Cloud":"Local (Firebase optional)";
+ if(document.activeElement!==$("fbUrlBoxInput"))$("fbUrlBoxInput").value=state.firebaseUrl||"";
+ $("repGrid").innerHTML=REPORTS.map(n=>`<button type="button" class="rbtn ${n===curReport?"active":""}" onclick="selectReport('${n.replace(/'/g,"\\'")}')">${n}</button>`).join("");
+ syncMasterPanels();renderClientsList()}
+function renderClientsList(){const q=($("searchUserInput").value||"").trim().toLowerCase();
+ $("clientsTbody").innerHTML=state.players.filter(p=>!q||p.username.toLowerCase().includes(q)).map(p=>{const rawU=String(p.username),u=esc(rawU),arg=encodeURIComponent(rawU);return`<tr>
+ <td><div style="font-weight:700;font-size:15px">@${u}@</div><div style="font-size:12px;color:${p.active?"#16a34a":"#dc2626"};font-weight:600">${p.active?"Active":"InActive"}</div></td>
+ <td style="font-weight:700;font-size:15px">${fmt(p.balance)}</td>
+ <td><div class="row" style="margin-bottom:6px">
+ <button type="button" class="sq sq-c" onclick="openCashCreditBox(decodeURIComponent('${arg}'))">C</button>
+ <button type="button" class="sq sq-e" onclick="openUserForm(decodeURIComponent('${arg}'))">✎</button>
+ <button type="button" class="sq sq-l" onclick="showLedger(decodeURIComponent('${arg}'))">L</button>
+ <button type="button" class="sq ${p.active?"sq-a":"sq-d"}" onclick="toggleActive(decodeURIComponent('${arg}'))">${p.active?"A":"D"}</button></div>
+ <ul style="margin:6px 0 0;padding-left:18px;font-size:13px;color:#334155;line-height:1.6"><li>Type ${esc(p.type||"Bettor")}</li><li>Balance ${fmt(p.balance)}</li><li>Client (P/L) ${fmt(p.pnl||0)}</li><li>Password: ••••••</li></ul></td></tr>`}).join("")}
+function selectReport(n){curReport=n;const tb=state.players.reduce((s,p)=>s+Number(p.balance||0),0),tp=state.players.reduce((s,p)=>s+Number(p.pnl||0),0),ta=state.players.filter(p=>p.active!==false).length;
+ const b=$("reportOutputBox");b.classList.remove("hidden");b.innerHTML=`<b>${esc(n)}:</b> Active Users: <b>${ta}/${state.players.length}</b> | Balance: <b>${fmt(tb)}</b> | P/L: <b>${fmt(tp)}</b>`;
+ document.querySelectorAll(".rbtn").forEach(x=>x.classList.toggle("active",x.textContent===n))}
+function addMasterCredit(){const a=Math.max(0,Number($("masterAddCreditInput").value)||0),m=$("masterToolsMsg");if(!(a>0)){m.textContent="Valid amount likhein.";return}state.creditReceived=r2(Number(state.creditReceived)+a);ledger(state.masterUser,`Master Credit +${fmt(a)}`,a,state.creditReceived);m.textContent=`+${fmt(a)} add ho gaya.`;saveAll();showMasterNotice(`Master credit mein +${fmt(a)} add ho gaya.`)}
+function saveMasterPass(){const n=$("masterNewPassInput").value.trim(),m=$("masterToolsMsg");if(n.length<4){m.textContent="Kam az kam 4 characters.";return}state.masterPass=n;$("masterNewPassInput").value="";m.textContent="Password save ho gaya.";saveAll()}
+function saveFbUrl(){const u=$("fbUrlBoxInput").value.trim().replace(/\/+$/,""),m=$("masterToolsMsg");if(!u){state.firebaseUrl="";m.textContent="Local sync active.";saveAll(false);return}if(!u.startsWith("https://")){m.textContent="URL https:// se shuru hona chahiye.";return}state.firebaseUrl=u;m.textContent="Firebase URL save ho gaya.";saveAll(true)}
+function openUserForm(u){editingUser=u||null;toggleMasterBox("userFormBox",true);$("userFormMsg").textContent="";
+ if(!editingUser){$("userFormTitle").textContent="New User";$("formUsername").value="";$("formPassword").value="";$("formPassHint").textContent="";$("formOpeningBal").value="1000";$("formOpeningBal").classList.remove("hidden");$("formBalLabel").classList.remove("hidden");$("formUsername").focus();return}
+ const p=getPlayer(editingUser);if(!p)return;$("userFormTitle").textContent=`Edit User (${p.username})`;$("formUsername").value=p.username;$("formPassword").value="";$("formPassHint").textContent="(khali = purana password)";$("formOpeningBal").classList.add("hidden");$("formBalLabel").classList.add("hidden")}
+function closeUserForm(){toggleMasterBox("userFormBox",false);$("userFormMsg").textContent=""}
+function saveUserForm(){const un=$("formUsername").value.trim(),pw=$("formPassword").value.trim(),m=$("userFormMsg");m.textContent="";
+ if(!/^[A-Za-z0-9@._-]{3,30}$/.test(un)){m.textContent="Username 3-30 characters.";return}
+ if(!editingUser){const rawBal=Number($("formOpeningBal").value),bal=Number.isFinite(rawBal)&&rawBal>0?r2(rawBal):0;
+  if(!pw){m.textContent="Password likhein.";return}if(getPlayer(un)){m.textContent="Username pehle se hai.";return}
+  const totalAfter=state.players.reduce((s,p)=>s+Number(p.balance||0),0)+bal;if(totalAfter>Number(state.creditReceived))state.creditReceived=r2(totalAfter);
+  state.players.unshift({username:un,password:pw,type:"Bettor",balance:bal,pnl:0,exposure:0,active:true});ledger(un,`Master Deposit +${fmt(bal)} (Opening)`,bal,bal);
+  closeUserForm();$("searchUserInput").value="";saveAll();showMasterNotice(`Naya user "@${un}@" create ho gaya.`)}
+ else{const p=getPlayer(editingUser);if(!p)return;if(un.toLowerCase()!==p.username.toLowerCase()&&getPlayer(un)){m.textContent="Username pehle se hai.";return}
+  state.ledger.forEach(l=>{if(l.user===p.username)l.user=un});p.username=un;if(pw)p.password=pw;closeUserForm();saveAll();showMasterNotice(`User "@${un}@" update ho gaya.`)}
+}
+function openCashCreditBox(u){ccUser=u;toggleMasterBox("cashCreditBox",true);$("ccTitle").textContent=`Cash / Credit — @${u}@`;$("ccMsg").textContent=""}
+function closeCashCreditBox(){toggleMasterBox("cashCreditBox",false);$("ccMsg").textContent=""}
+function applyClientCashCredit(t){const p=getPlayer(ccUser),a=Number($("ccAmount").value)||0,m=$("ccMsg");if(!p||!(a>0)){m.textContent="Valid amount likhein.";return}
+ if(t==="DEPOSIT"){const nextBal=r2(Number(p.balance||0)+a),totalAfter=state.players.reduce((s,x)=>s+(x===p?nextBal:Number(x.balance||0)),0);
+  if(totalAfter>Number(state.creditReceived))state.creditReceived=r2(totalAfter);p.balance=nextBal;state.masterCash=r2((state.masterCash||0)-a);ledger(p.username,`Master Deposit +${fmt(a)}`,a,p.balance);showMasterNotice(`@${p.username}@ mein +${fmt(a)} deposit ho gaya.`)}
+ else{if(a>p.balance){m.textContent=`Balance kam hai (${fmt(p.balance)}).`;return}p.balance=r2(p.balance-a);state.masterCash=r2((state.masterCash||0)+a);ledger(p.username,`Master Withdraw -${fmt(a)}`,-a,p.balance);showMasterNotice(`@${p.username}@ se -${fmt(a)} withdraw ho gaya.`)}
+ m.textContent="Done.";saveAll()}
+function toggleActive(u){const p=getPlayer(u);if(p){p.active=p.active===false?true:false;saveAll();showMasterNotice(`@${p.username}@ ab ${p.active?"Active":"InActive"} hai.`)}}
+function showLedger(u){toggleMasterBox("ledgerBox",true);$("ledgerTitle").textContent=u?`Ledger — @${u}@`:"Account Ledger";const items=u?state.ledger.filter(x=>x.user.toLowerCase()===String(u).toLowerCase()):state.ledger;
+ $("ledgerItems").innerHTML=items.length?items.map(it=>`<div class="lcard"><div class="muted">#${it.id} • ${esc(it.time)}</div><div style="font-weight:700;color:#0284c7">${esc(it.user)} — ${esc(it.market)}</div><div>Amount: <b>${fmt(it.amount)}</b> | Bal: <b>${fmt(it.balance)}</b></div></div>`).join(""):`<div class="muted">Koi entry nahi hai.</div>`}
+
+const SU=[["♠",0],["♥",1],["♦",1],["♣",0]],RK=["2","3","4","5","6","7","8","9","10","J","Q","K","A"];
+const mkDeck=()=>{const d=[];SU.forEach(([s,red])=>RK.forEach((r,i)=>d.push({r,v:i+2,s,red:!!red})));return d};
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const key=c=>c.r+c.s,cardHTML=c=>`<div class="tcard ${c.red?"red":""}"><div>${c.r}${c.s}</div><div class="s">${c.s}</div><div class="b">${c.r}${c.s}</div></div>`;
+const cmp=(a,b)=>{for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
+function ev5(c){const v=c.map(x=>x.v).sort((a,b)=>b-a),fl=c.every(x=>x.s===c[0].s);let st=0;if(new Set(v).size===5){if(v[0]-v[4]===4)st=v[0];else if(v[0]===14&&v[1]===5)st=5}
+ const cn={};v.forEach(x=>cn[x]=(cn[x]||0)+1);const g=Object.entries(cn).map(([k,n])=>[n,+k]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]),pat=g.map(x=>x[0]).join(""),kick=g.map(x=>x[1]);
+ let cat=0;if(st&&fl)cat=8;else if(pat==="41")cat=7;else if(pat==="32")cat=6;else if(fl)cat=5;else if(st)cat=4;else if(pat==="311")cat=3;else if(pat==="221")cat=2;else if(pat==="2111")cat=1;return[cat,...(st?[st]:kick)]}
+const combos=(a,k)=>{const r=[];(function f(s,c){if(c.length===k){r.push(c);return}for(let i=s;i<a.length;i++)f(i+1,[...c,a[i]])})(0,[]);return r};
+function bestOmaha(h,b){let best=null;for(const x of combos(h,2))for(const y of combos(b,3)){const s=ev5([...x,...y]);if(!best||cmp(s,best)>0)best=s}return best}
+const bacV=c=>c.v===14?1:c.v>=10?0:c.v,bacT=h=>h.reduce((s,c)=>s+bacV(c),0)%10;
+const bjT=h=>{let t=h.reduce((s,c)=>s+(c.v===14?11:c.v>=10?10:c.v),0),a=h.filter(c=>c.v===14).length;while(t>21&&a-->0)t-=10;return t};
+const ballV=c=>c.v===14?6:c.v===13?4:c.v===12?2:c.v===11?1:c.v===10?0:c.v,raceRes=(a,b)=>a>b?"A":b>a?"B":"T";
+
+const GAMES={
+ "Hi-Lo":{A:"High (A)",B:"Low (B)",L:"Base Card",R:"Next Card",steps:2,play(k,d){const base=k.l[0]||d(),nx=k.r[0]||d();return{l:[base],r:[nx],bd:[],res:nx.v>base.v?"A":nx.v<base.v?"B":"T"}},known(f,s){return s>=2?{l:f.l,r:f.r,bd:[]}:{l:f.l,r:[],bd:[]}}},
+ "Baccarat":{A:"Baccarat Player (A)",B:"Baccarat Banker (B)",L:"Player Cards",R:"Banker Cards",steps:3,play(k,d){const p=[...k.l],b=[...k.r];while(p.length<2)p.push(d());while(b.length<2)b.push(d());let pt=bacT(p),bt=bacT(b);
+  if(pt<8&&bt<8){let p3=null;if(pt<=5){p3=d();p.push(p3)}if(p3===null){if(bt<=5)b.push(d())}else{const x=bacV(p3);if(bt<=2||(bt===3&&x!==8)||(bt===4&&x>=2&&x<=7)||(bt===5&&x>=4&&x<=7)||(bt===6&&(x===6||x===7)))b.push(d())}}
+  pt=bacT(p);bt=bacT(b);return{l:p,r:b,bd:[],res:pt>bt?"A":bt>pt?"B":"T"}},known(f,s){const n=s>=3?9:s;return{l:f.l.slice(0,n),r:f.r.slice(0,n),bd:[]}}},
+ "Blackjack":{A:"Blackjack Player (A)",B:"Blackjack Dealer (B)",L:"Player Cards",R:"Dealer Cards",steps:3,play(k,d){const p=[...k.l],b=[...k.r];while(p.length<2)p.push(d());while(b.length<2)b.push(d());
+  while(bjT(p)<17)p.push(d());if(bjT(p)>21)return{l:p,r:b,bd:[],res:"B"};while(bjT(b)<17)b.push(d());const pt=bjT(p),bt=bjT(b);return{l:p,r:b,bd:[],res:bt>21||pt>bt?"A":bt>pt?"B":"T"}},known(f,s){const n=s>=3?9:s;return{l:f.l.slice(0,n),r:f.r.slice(0,n),bd:[]}}},
+ "Omaha":{A:"Omaha Side A",B:"Omaha Side B",L:"Side A Hole Cards (4)",R:"Side B Hole Cards (4)",steps:3,board:true,play(k,d){const a=[...k.l],b=[...k.r],bd=[...k.bd];while(a.length<4)a.push(d());while(b.length<4)b.push(d());while(bd.length<5)bd.push(d());
+  const c=cmp(bestOmaha(a,bd),bestOmaha(b,bd));return{l:a,r:b,bd,res:c>0?"A":c<0?"B":"T"}},known(f,s){return{l:f.l,r:f.r,bd:f.bd.slice(0,s+2)}}},
+ "T20 Super Over":{A:"Super Over Team A",B:"Super Over Team B",L:"Team A Balls (6)",R:"Team B Balls (6)",steps:3,play(k,d){const a=[...k.l],b=[...k.r];while(a.length<6)a.push(d());while(b.length<6)b.push(d());return{l:a,r:b,bd:[],res:raceRes(a.reduce((s,c)=>s+ballV(c),0),b.reduce((s,c)=>s+ballV(c),0))}},known(f,s){const n=s>=3?6:s*2;return{l:f.l.slice(0,n),r:f.r.slice(0,n),bd:[]}}},
+ "Dogs":{A:"Dog Runner A",B:"Dog Runner B",L:"Runner A Splits (3)",R:"Runner B Splits (3)",steps:3,play(k,d){const a=[...k.l],b=[...k.r];while(a.length<3)a.push(d());while(b.length<3)b.push(d());return{l:a,r:b,bd:[],res:raceRes(a.reduce((s,c)=>s+c.v,0),b.reduce((s,c)=>s+c.v,0))}},known(f,s){const n=s>=3?3:s;return{l:f.l.slice(0,n),r:f.r.slice(0,n),bd:[]}}},
+ "Ghoro":{A:"Ghora Runner A",B:"Ghora Runner B",L:"Ghora A Furlongs (3)",R:"Ghora B Furlongs (3)",steps:3,play(k,d){const a=[...k.l],b=[...k.r];while(a.length<3)a.push(d());while(b.length<3)b.push(d());return{l:a,r:b,bd:[],res:raceRes(a.reduce((s,c)=>s+c.v,0),b.reduce((s,c)=>s+c.v,0))}},known(f,s){const n=s>=3?3:s;return{l:f.l.slice(0,n),r:f.r.slice(0,n),bd:[]}}}
+};
+function probs(g,k){const seen=new Set([...k.l,...k.r,...k.bd].map(key)),un=mkDeck().filter(c=>!seen.has(key(c))),cnt={A:0,B:0,T:0};let n=0;
+ if(g==="Hi-Lo"){for(const c of un){cnt[GAMES[g].play({l:k.l,r:[c],bd:[]},()=>null).res]++;n++}}
+ else{const N=g==="Omaha"?260:600;for(let i=0;i<N;i++){const a=shuf(un.slice());cnt[GAMES[g].play({l:[...k.l],r:[...k.r],bd:[...k.bd]},()=>a.pop()).res]++;n++}}return{A:cnt.A/n,B:cnt.B/n,T:cnt.T/n}}
+const toOdds=(p,t)=>{const w=t>=1?0:p/(1-t);return w<=0?50:Math.min(50,Math.max(1.01,r2(1/w)))};
+
+let game=null,turbo=false,round=null,timer=null;
+$("lobbyGrid").innerHTML=Object.keys(GAMES).map(g=>`<div class="gcard"><div><b>${g}</b><div class="muted" style="margin-top:4px">Normal (2s/step) ya Turbo (1.2s/step) • Agla round 10s baad</div></div><div class="row"><button type="button" class="btn btn-g" onclick="enterGame('${g}',false)">${g} Normal</button><button type="button" class="btn btn-a" onclick="enterGame('${g}',true)">⚡ ${g} Turbo</button></div></div>`).join("");
+const stepMs=()=>turbo?TURBO_MS:NORMAL_MS;
+function enterGame(g,t){stopTimer();game=g;turbo=!!t;const G=GAMES[g];closeSlip();$("gameResultBanner").innerHTML="";$("betsBox").innerHTML="";$("playerLobbyView").classList.add("hidden");$("singleGameView").classList.remove("hidden");$("singleGameTitle").textContent=g;
+ $("turboTagSlot").innerHTML=turbo?`<span style="background:#fff7ed;color:#c2410c;border:1px solid #fdba74;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:6px">⚡ TURBO (1.2s)</span>`:`<span class="muted">Normal (2.0s)</span>`;
+ $("sideALabel").textContent=G.A;$("sideBLabel").textContent=G.B;$("leftCardLabel").textContent=G.L;$("rightCardLabel").textContent=G.R;$("boardBox").classList.toggle("hidden",!G.board);startRound()}
+function exitGame(){stopTimer();closeSlip();refundOpenBets();round=null;game=null;$("singleGameView").classList.add("hidden");if(session&&session.role==="player")$("playerLobbyView").classList.remove("hidden")}
+function stopTimer(){if(timer){clearTimeout(timer);timer=null}}
+function startRound(){stopTimer();const d=shuf(mkDeck()),G=GAMES[game];round={full:G.play({l:[],r:[],bd:[]},()=>d.pop()),s:1,bets:[],odds:null,done:false};$("gameResultBanner").innerHTML="";$("betsBox").innerHTML="";updatePnl();showStep();timer=setTimeout(nextStep,stepMs())}
+function showStep(){const G=GAMES[game],k=G.known(round.full,round.s);$("gameLeftCards").innerHTML=k.l.map(cardHTML).join("");$("gameRightCards").innerHTML=k.r.map(cardHTML).join("");$("gameBoardCards").innerHTML=k.bd.map(cardHTML).join("");
+ $("singleCycleStatus").textContent=`${turbo?"Turbo":"Normal"}: Step ${round.s}/${G.steps}`;
+ if(round.s<G.steps){const p=probs(game,k);round.odds={A:toOdds(p.A,p.T),B:toOdds(p.B,p.T)};["A","B"].forEach(s=>{$("oddBack"+s).textContent=round.odds[s].toFixed(2);$("oddLay"+s).textContent=round.odds[s].toFixed(2)})}
+ else{round.odds=null;["A","B"].forEach(s=>{$("oddBack"+s).textContent="-";$("oddLay"+s).textContent="-"})};refreshSlip()}
+function nextStep(){const G=GAMES[game];round.s++;showStep();if(round.s>=G.steps){settle();timer=setTimeout(startRound,NEXT_ROUND_MS)}else timer=setTimeout(nextStep,stepMs())}
+
+function banner(cls,txt){$("gameResultBanner").innerHTML=`<div class="patti ${cls}">${txt}</div>`}
+let slip=null;
+function openSlip(side,type){if(!round||round.done||!round.odds){banner("info","Betting band hai — agla round shuru hone ka intezar karein.");return}
+ slip={side,type,stake:""};$("slipMsg").textContent="";
+ $("slipPad").innerHTML=["1","2","3","4","5","6","7","8","9","C","0","⌫"].map(k=>`<button type="button" class="btn btn-w" style="justify-content:center;font-size:20px;padding:12px" onclick="padKey('${k}')">${k}</button>`).join("");
+ $("slipChips").innerHTML=[100,500,1000,5000].map(v=>`<button type="button" class="btn btn-w" style="padding:6px 12px" onclick="setStake(${v})">${v}</button>`).join("");
+ $("slipBack").classList.remove("hidden");refreshSlip()}
+function closeSlip(){slip=null;$("slipBack").classList.add("hidden")}
+function padKey(k){if(!slip)return;if(k==="C")slip.stake="";else if(k==="⌫")slip.stake=slip.stake.slice(0,-1);else if(slip.stake.length<9)slip.stake+=k;refreshSlip()}
+function setStake(v){if(slip){slip.stake=String(v);refreshSlip()}}
+function refreshSlip(){if(!slip)return;if(!round||round.done||!round.odds){closeSlip();return}const odd=round.odds[slip.side],st=Math.max(0,Math.floor(Number(slip.stake)||0)),G=GAMES[game],back=slip.type==="BACK";
+ $("slipHead").style.background=back?"var(--back)":"var(--lay)";$("slipHead").textContent=`${slip.type} • ${G[slip.side]} @ ${odd.toFixed(2)}`;if($("slipStake").value!==slip.stake)$("slipStake").value=slip.stake;
+ $("slipInfo").innerHTML=`<span style="color:#16a34a;font-weight:800">Jeet: +${fmt(back?r2(st*(odd-1)):r2(st))}</span> &nbsp; <span style="color:#dc2626;font-weight:800">Haar: -${fmt(back?r2(st):r2(st*(odd-1)))}</span>`}
+function typeStake(v){if(slip){slip.stake=String(v||"").replace(/[^0-9]/g,"");refreshSlip()}}
+function confirmSlip(){if(!slip)return;const e=placeBet(slip.side,slip.type,Math.floor(Number(slip.stake)||0));if(e){$("slipMsg").textContent=e;$("slipMsg").style.color="var(--red)"}else closeSlip()}
+function placeBet(side,type,stake){if(!round||round.done||!round.odds)return"Betting band hai.";const p=getPlayer(session.username);if(!p)return"User nahi mila.";if(!(stake>0))return"Stake likhein.";
+ const odd=round.odds[side],cost=type==="BACK"?r2(stake):r2(stake*(odd-1));if(cost>p.balance)return`Balance kam hai. ${fmt(cost)} chahiye.`;
+ p.balance=r2(p.balance-cost);p.exposure=r2((p.exposure||0)+cost);round.bets.push({side,type,stake,odd,cost});
+ ledger(p.username,`${game}${turbo?" Turbo":""} ${type} ${side} @ ${odd.toFixed(2)} (placed)`,-cost,p.balance);saveAll();banner("info",`Bet laga: ${type} Side ${side} @ ${odd.toFixed(2)} | Stake ${fmt(stake)}`);renderBets();return null}
+function updatePnl(){const o={A:0,B:0},bets=round&&!round.done?round.bets:[];bets.forEach(b=>{const prof=b.stake*(b.odd-1);["A","B"].forEach(w=>{o[w]+=b.type==="BACK"?(b.side===w?prof:-b.stake):(b.side===w?-prof:b.stake)})});
+ ["A","B"].forEach(w=>{const e=$("pnl"+w);if(!bets.length){e.textContent="";return}const v=r2(o[w]);e.textContent=(v>0?"+":"")+fmt(v);e.style.color=v>0?"#16a34a":v<0?"var(--red)":"#64748b"})}
+function renderBets(){updatePnl();$("betsBox").innerHTML=round&&round.bets.length?`<div class="muted" style="margin-top:8px"><b>Is round ki bets:</b><br>${round.bets.map(b=>`${b.type} ${b.side} @ ${b.odd.toFixed(2)} — ${fmt(b.stake)}`).join("<br>")}</div>`:""}
+function refundOpenBets(){if(!round||round.done||!round.bets.length||!session)return;const p=getPlayer(session.username);if(!p)return;round.bets.forEach(b=>{p.balance=r2(p.balance+b.cost);p.exposure=r2(Math.max(0,(p.exposure||0)-b.cost))});
+ ledger(p.username,`${game} round left — bets refunded`,r2(round.bets.reduce((s,b)=>s+b.cost,0)),p.balance);round.bets=[];saveAll(false)}
+function settle(){round.done=true;const res=round.full.res,G=GAMES[game],p=getPlayer(session.username),txt=res==="T"?"TIE — saari bets wapas":`${res==="A"?G.A:G.B} JEETA`;
+ let out=`<div class="patti info">Result: ${txt} • Agla round 10s mein</div>`;
+ if(p&&round.bets.length){for(const b of round.bets){let ret=0,delta;if(res==="T"){ret=b.cost;delta=0}else if(b.type==="BACK"){if(res===b.side){ret=r2(b.stake*b.odd);delta=r2(ret-b.cost)}else delta=-b.cost}else{if(res!==b.side){ret=r2(b.cost+b.stake);delta=b.stake}else delta=-b.cost}
+  p.balance=r2(p.balance+ret);p.exposure=r2(Math.max(0,(p.exposure||0)-b.cost));p.pnl=r2((p.pnl||0)+delta);state.masterCash=r2((state.masterCash||0)-delta);
+  const tag=res==="T"?"PUSH":delta>0?"WIN":"LOSS";ledger(p.username,`${game}${turbo?" Turbo":""} ${b.type} ${b.side} @ ${b.odd.toFixed(2)} ${tag}`,delta,p.balance);
+  out+=`<div class="patti ${delta>0?"win":delta<0?"loss":"info"}">${tag} — ${b.type} Side ${b.side} @ ${b.odd.toFixed(2)} | ${delta>=0?"+":""}${fmt(delta)} (Bal: ${fmt(p.balance)})</div>`}round.bets=[];saveAll()}
+ $("gameResultBanner").innerHTML=out;$("betsBox").innerHTML="";updatePnl()}
+</script>
+</body>
+</html>
