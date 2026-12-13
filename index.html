@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nazaqat@1 - Master Admin Dashboard</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #f2f4f7; color: #1f2937; }
+    .topbar {
+      background: #14532d; color: #fff; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .brand { font-weight: bold; font-size: 15px; }
+    .bal-box { background: #166534; padding: 6px 10px; border-radius: 6px; font-size: 13px; }
+    .wrap { max-width: 900px; margin: 14px auto; padding: 0 12px; }
+    .card {
+      background: #fff; border-radius: 8px; padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .card h3 { margin: 0 0 10px; font-size: 15px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, input, select {
+      padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 13px;
+    }
+    button { cursor: pointer; font-weight: 600; background: #fff; }
+    .btn-green { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .btn-yellow { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+    .btn-blue { background: #0284c7; color: #fff; border-color: #0284c7; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid #e2e8f0; padding: 8px; text-align: left; }
+    th { background: #f8fafc; }
+    .neg { color: #dc2626; font-weight: bold; }
+    .pos { color: #15803d; font-weight: bold; }
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      align-items: center; justify-content: center; padding: 14px; z-index: 50;
+    }
+    .modal { background: #fff; width: 100%; max-width: 420px; border-radius: 8px; padding: 16px; }
+    .modal h4 { margin: 0 0 10px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; margin-bottom: 4px; font-weight: bold; }
+    .field input { width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">Nazaqat@1 (Master)</div>
+    <div class="bal-box" id="topBal">B: 0 | Exp: 0</div>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <h3>Report Type</h3>
+      <div class="btn-row">
+        <button>Book Detail</button>
+        <button>Book Detail 2</button>
+        <button>Daily PL</button>
+        <button>Daily Report</button>
+        <button>Final Sheet</button>
+        <button class="btn-green">Accounts</button>
+        <button>Commission Report</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Nazaqat@1 - Clients List</h3>
+      <div class="btn-row">
+        <button class="btn-green" onclick="openDepositModal()">+ Deposit Funds (Master)</button>
+        <button class="btn-green" onclick="openNewUserModal()">New User</button>
+        <button onclick="openLedgerModal()">Account Ledger</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Credit Received</th>
+            <th>Credit Remaining</th>
+            <th>Cash</th>
+            <th>P/L Downline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="pos" id="sumRec">200,000</td>
+            <td class="pos" id="sumRem">200,000</td>
+            <td class="neg" id="sumCash">-199,960</td>
+            <td class="pos" id="sumPl">0</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:12px;">
+        <input type="text" id="searchInput" placeholder="Search username..." oninput="renderClients()" />
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Balance / Credit</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="clientsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Master Deposit Modal -->
+  <div class="modal-bg" id="depositModal">
+    <div class="modal">
+      <h4>Master Self Deposit</h4>
+      <div class="field">
+        <label>Amount (Any Amount)</label>
+        <input type="number" id="depAmount" placeholder="e.g. 50000" min="1" />
+      </div>
+      <div class="btn-row">
+        <button class="btn-green" onclick="addMasterDeposit()">Deposit</button>
+        <button onclick="closeModals()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New User Modal -->
+  <div class="modal-bg" id="newUserModal">
+    <div class="modal">
+      <h4>Create New Client</h4>
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="newUsername" placeholder="e.g. @player1@" />
+      </div>
+      <div class="field">
+        <label>Starting Credit</label>
+        <input type="number" id="newCredit" value="0" />
+      </div>
+      <div class="btn-row">
+        <button class="btn-green" onclick="createClient()">Save</button>
+        <button onclick="closeModals()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Client Cash/Credit Modal -->
+  <div class="modal-bg" id="clientCashModal">
+    <div class="modal">
+      <h4 id="cashModalTitle">Update Balance</h4>
+      <div class="field">
+        <label>Amount</label>
+        <input type="number" id="cashDelta" placeholder="Enter amount" />
+      </div>
+      <div class="btn-row">
+        <button class="btn-green" onclick="applyClientCash(1)">Deposit (+)</button>
+        <button class="btn-yellow" onclick="applyClientCash(-1)">Withdraw (-)</button>
+        <button onclick="closeModals()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ledger Modal -->
+  <div class="modal-bg" id="ledgerModal">
+    <div class="modal">
+      <h4>Account Ledger</h4>
+      <div id="ledgerList" style="max-height:240px;overflow:auto;font-size:12px;"></div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button onclick="closeModals()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = "nazaqat_panel_v1";
+    const defaultState = {
+      balance: 0,
+      exposure: 0,
+      creditReceived: 200000,
+      creditRemaining: 200000,
+      cash: -199960,
+      plDownline: 0,
+      clients: [
+        { id: 1, username: "@floki00@", credit: 0, active: true },
+        { id: 2, username: "Ali65700@", credit: 0, active: true }
+      ],
+      ledger: ["Initial panel loaded"]
+    };
+
+    let state = JSON.parse(localStorage.getItem(KEY)) || defaultState;
+    let activeClientId = null;
+
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      render();
+    }
+
+    function fmt(n) {
+      return Number(n || 0).toLocaleString("en-US");
+    }
+
+    function render() {
+      document.getElementById("topBal").textContent = `B: ${fmt(state.balance)} | Exp: ${fmt(state.exposure)}`;
+      document.getElementById("sumRec").textContent = fmt(state.creditReceived);
+      document.getElementById("sumRem").textContent = fmt(state.creditRemaining);
+      document.getElementById("sumCash").textContent = fmt(state.cash);
+      document.getElementById("sumPl").textContent = fmt(state.plDownline);
+      renderClients();
+    }
+
+    function renderClients() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase();
+      const tbody = document.getElementById("clientsBody");
+      const list = state.clients.filter(c => c.username.toLowerCase().includes(q));
+      tbody.innerHTML = list.map(c => `
+        <tr>
+          <td><strong>${c.username}</strong><br><small>${c.active ? "Active" : "InActive"}</small></td>
+          <td>${fmt(c.credit)}</td>
+          <td>
+            <div class="btn-row">
+              <button class="btn-yellow" onclick="openClientCash(${c.id})">C</button>
+              <button class="btn-blue" onclick="copyPlayerLink('${c.username}')">Link</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function openDepositModal() {
+      document.getElementById("depAmount").value = "";
+      document.getElementById("depositModal").style.display = "flex";
+    }
+
+    function addMasterDeposit() {
+      const amt = Number(document.getElementById("depAmount").value);
+      if (!amt || amt <= 0) return alert("Valid amount likhein");
+      state.balance += amt;
+      state.creditReceived += amt;
+      state.creditRemaining += amt;
+      state.cash += amt;
+      state.ledger.unshift(`Master deposit: +${fmt(amt)}`);
+      closeModals();
+      save();
+    }
+
+    function openNewUserModal() {
+      document.getElementById("newUsername").value = "";
+      document.getElementById("newCredit").value = "0";
+      document.getElementById("newUserModal").style.display = "flex";
+    }
+
+    function createClient() {
+      const u = document.getElementById("newUsername").value.trim();
+      const cr = Number(document.getElementById("newCredit").value) || 0;
+      if (!u) return alert("Username likhein");
+      state.clients.push({ id: Date.now(), username: u, credit: cr, active: true });
+      state.ledger.unshift(`New user created: ${u} (Credit: ${fmt(cr)})`);
+      closeModals();
+      save();
+    }
+
+    function openClientCash(id) {
+      activeClientId = id;
+      const c = state.clients.find(x => x.id === id);
+      document.getElementById("cashModalTitle").textContent = `Balance: ${c.username}`;
+      document.getElementById("cashDelta").value = "";
+      document.getElementById("clientCashModal").style.display = "flex";
+    }
+
+    function applyClientCash(sign) {
+      const amt = Number(document.getElementById("cashDelta").value);
+      if (!amt || amt <= 0) return alert("Valid amount likhein");
+      const c = state.clients.find(x => x.id === activeClientId);
+      c.credit += sign * amt;
+      state.ledger.unshift(`${c.username}: ${sign > 0 ? "+" : "-"}${fmt(amt)}`);
+      closeModals();
+      save();
+    }
+
+    function copyPlayerLink(username) {
+      const baseUrl = window.location.href.split("#")[0];
+      const link = `${baseUrl}#player=${encodeURIComponent(username)}`;
+      navigator.clipboard?.writeText(link);
+      alert("Player Link:\n" + link);
+    }
+
+    function openLedgerModal() {
+      document.getElementById("ledgerList").innerHTML = state.ledger.map(item => `<p style="margin:6px 0;border-bottom:1px solid #eee;padding-bottom:4px;">${item}</p>`).join("");
+      document.getElementById("ledgerModal").style.display = "flex";
+    }
+
+    function closeModals() {
+      document.querySelectorAll(".modal-bg").forEach(m => m.style.display = "none");
+    }
+
+    render();
+  </script>
+</body>
+</html>
