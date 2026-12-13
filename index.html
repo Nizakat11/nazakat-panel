@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NB — Master & Player Panel</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card2: #192232;
+      --line: #263248;
+      --text: #eef3fb;
+      --muted: #93a2b8;
+      --accent: #f5b942;
+      --accent2: #22c55e;
+      --danger: #ef4444;
+      --blue: #3b82f6;
+      --turbo: #a855f7;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .topbar {
+      background: #101622;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .nb-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d97706);
+      color: #0b0f17;
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 14px rgba(245, 185, 66, 0.25);
+    }
+    .brand-title { font-weight: 800; font-size: 16px; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .right-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .bal-pill {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    h2, h3 { margin: 0 0 10px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: var(--accent);
+      color: #0b0f17;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.secondary { background: var(--card2); color: var(--text); border: 1px solid var(--line); }
+    button.green { background: var(--accent2); color: #052e16; }
+    button.red { background: var(--danger); color: #fff; }
+    button.turbo-btn { background: var(--turbo); color: #fff; }
+    button.active-tab { outline: 2px solid var(--accent); }
+    .row-flex { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .game-box {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .game-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .turbo-badge {
+      background: rgba(168, 85, 247, 0.2);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .log-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 12px;
+    }
+    .log-item { padding: 6px 0; border-bottom: 1px solid #1a2334; }
+    .log-item:last-child { border-bottom: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { color: var(--muted); font-size: 12px; }
+    .hidden { display: none; }
+    .notice {
+      background: rgba(245, 185, 66, 0.12);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      color: #fde68a;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand-wrap">
+      <div class="nb-icon">NB</div>
+      <div>
+        <div class="brand-title">NB Panel</div>
+        <div class="brand-sub" id="roleSub">Simulated Demo System</div>
+      </div>
+    </div>
+    <div class="right-bar" id="topRight">
+      <span class="pill">NB Platform</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- LOGIN VIEW -->
+    <div id="loginView" class="card" style="max-width:440px;margin:24px auto;">
+      <div class="row-flex" style="margin-bottom:10px;">
+        <div class="nb-icon">NB</div>
+        <div>
+          <h2 style="margin:0;">NB Login</h2>
+          <div class="muted">Apna Username aur Password daalein</div>
+        </div>
+      </div>
+      <div class="notice">
+        Demo / Fake Points System (`localStorage`). Master default login: <b>Nazaqat@1</b> / <b>master123</b>
+      </div>
+      <label>Username</label>
+      <input id="loginUser" type="text" placeholder="Enter username" autocomplete="off" />
+      <label>Password</label>
+      <input id="loginPass" type="password" placeholder="Enter password" />
+      <button id="loginBtn" style="width:100%;">Login</button>
+      <div id="loginMsg" class="muted" style="color:#fca5a5;margin-top:8px;"></div>
+    </div>
+
+    <!-- MASTER VIEW -->
+    <div id="masterView" class="hidden">
+      <div class="card">
+        <div class="row-flex" style="justify-content:space-between;">
+          <div>
+            <h2>NB Master Control</h2>
+            <div class="muted">Create IDs, Deposit & Withdraw funds, aur users ka record dekhein</div>
+          </div>
+          <button class="secondary" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- CREATE ID -->
+        <div class="card">
+          <h3>Create Player ID</h3>
+          <label>New Username</label>
+          <input id="newUsername" type="text" placeholder="e.g. player1" />
+          <label>Password</label>
+          <input id="newPassword" type="password" placeholder="Set password" />
+          <label>Opening Balance (Points)</label>
+          <input id="newBalance" type="number" value="1000" min="0" />
+          <button class="green" onclick="createPlayerId()">Create ID</button>
+          <div id="createMsg" class="muted" style="margin-top:8px;"></div>
+        </div>
+
+        <!-- DEPOSIT / WITHDRAW -->
+        <div class="card">
+          <h3>Deposits & Withdrawals</h3>
+          <label>Select Player ID</label>
+          <select id="txUserSelect"></select>
+          <label>Amount (Points)</label>
+          <input id="txAmount" type="number" placeholder="Enter amount" min="1" />
+          <div class="row-flex">
+            <button class="green" onclick="processTx('DEPOSIT')">+ Deposit</button>
+            <button class="red" onclick="processTx('WITHDRAW')">- Withdraw</button>
+          </div>
+          <div id="txMsg" class="muted" style="margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Created Player IDs</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Balance</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Master Ledger (Deposits / Withdrawals / Bets)</h3>
+        <div class="log-box" id="masterLogs"></div>
+      </div>
+    </div>
+
+    <!-- PLAYER VIEW -->
+    <div id="playerView" class="hidden">
+      <div class="card">
+        <div class="row-flex" style="justify-content:space-between;">
+          <div>
+            <h2 id="playerWelcome">Player ID</h2>
+            <div class="muted">Standard & Turbo Games + Back/Lay Market</div>
+          </div>
+          <div class="row-flex">
+            <button id="modeNormalBtn" class="active-tab" onclick="setTurboMode(false)">Standard</button>
+            <button id="modeTurboBtn" class="turbo-btn" onclick="setTurboMode(true)">⚡ Turbo</button>
+            <button class="secondary" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BACK / LAY -->
+      <div class="card">
+        <div class="game-head">
+          <h3 style="margin:0;">NB Back / Lay Market</h3>
+          <span class="turbo-badge" id="marketTag">STANDARD</span>
+        </div>
+        <div class="grid-4">
+          <div>
+            <label>Selection</label>
+            <select id="marketPick">
+              <option value="Team A">Team A (Odds 1.90)</option>
+              <option value="Team B">Team B (Odds 2.10)</option>
+            </select>
+          </div>
+          <div>
+            <label>Stake (Points)</label>
+            <input id="marketStake" type="number" value="100" min="10" />
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:6px;padding-bottom:10px;">
+            <button class="green" style="flex:1;" onclick="placeBackLay('BACK')">BACK</button>
+            <button class="red" style="flex:1;" onclick="placeBackLay('LAY')">LAY</button>
+          </div>
+        </div>
+        <div id="marketResult" class="muted"></div>
+      </div>
+
+      <!-- GAMES + TURBO -->
+      <div class="card">
+        <div class="game-head">
+          <h3 style="margin:0;">Games (Normal & Turbo Version)</h3>
+          <span class="turbo-badge" id="gameModeBadge">NORMAL MODE</span>
+        </div>
+        <label>Bet Amount (Points)</label>
+        <input id="gameBet" type="number" value="100" min="10" style="max-width:220px;" />
+
+        <div class="grid-2">
+          <div class="game-box">
+            <div class="game-head">
+              <b>Blackjack</b>
+              <span class="turbo-badge">Turbo Ready</span>
+            </div>
+            <div class="muted" style="margin-bottom:8px;">Instant hand deal & payout (1.95x).</div>
+            <div class="row-flex">
+              <button onclick="playGame('Blackjack', false)">Play</button>
+              <button class="turbo-btn" onclick="playGame('Blackjack', true)">⚡ Turbo</button>
+            </div>
+          </div>
+
+          <div class="game-box">
+            <div class="game-head">
+              <b>Omaha</b>
+              <span class="turbo-badge">Turbo Ready</span>
+            </div>
+            <div class="muted" style="margin-bottom:8px;">4-card Omaha showdown simulation (2.00x).</div>
+            <div class="row-flex">
+              <button onclick="playGame('Omaha', false)">Play</button>
+              <button class="turbo-btn" onclick="playGame('Omaha', true)">⚡ Turbo</button>
+            </div>
+          </div>
+
+          <div class="game-box">
+            <div class="game-head">
+              <b>Hi-Lo</b>
+              <span class="turbo-badge">Turbo Ready</span>
+            </div>
+            <div class="muted" style="margin-bottom:8px;">High / Low card streak round (1.90x).</div>
+            <div class="row-flex">
+              <button onclick="playGame('Hi-Lo', false)">Play</button>
+              <button class="turbo-btn" onclick="playGame('Hi-Lo', true)">⚡ Turbo</button>
+            </div>
+          </div>
+
+          <div class="game-box">
+            <div class="game-head">
+              <b>Baccarat</b>
+              <span class="turbo-badge">Turbo Ready</span>
+            </div>
+            <div class="muted" style="margin-bottom:8px;">Player / Banker quick draw (1.95x).</div>
+            <div class="row-flex">
+              <button onclick="playGame('Baccarat', false)">Play</button>
+              <button class="turbo-btn" onclick="playGame('Baccarat', true)">⚡ Turbo</button>
+            </div>
+          </div>
+        </div>
+        <div id="gameResult" class="muted" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>My Activity & Ledger</h3>
+        <div class="log-box" id="playerLogs"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_KEY = "nb_panel_state_v1";
+    const MASTER_USER = "Nazaqat@1";
+    const MASTER_PASS = "master123";
+
+    let state = loadState();
+    let currentSession = null; // { role: 'master' | 'player', username: string }
+    let turboGlobal = false;
+
+    function defaultState() {
+      return {
+        players: [
+          { username: "demo1", password: "123", balance: 1000 }
+        ],
+        logs: [
+          { time: nowStr(), user: "SYSTEM", type: "INIT", note: "NB Panel initialized (demo points)" }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.players) || !Array.isArray(parsed.logs)) return defaultState();
+        return parsed;
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(DB_KEY, JSON.stringify(state));
+    }
+
+    function nowStr() {
+      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function addLog(user, type, note) {
+      state.logs.unshift({ time: nowStr(), user, type, note });
+      if (state.logs.length > 150) state.logs.length = 150;
+      saveState();
+    }
+
+    function getPlayer(username) {
+      return state.players.find(p => p.username.toLowerCase() === username.toLowerCase());
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value;
+      const msg = document.getElementById("loginMsg");
+      msg.textContent = "";
+
+      if (u === MASTER_USER && p === MASTER_PASS) {
+        currentSession = { role: "master", username: MASTER_USER };
+        showMaster();
+        return;
+      }
+
+      const player = state.players.find(item => item.username === u && item.password === p);
+      if (player) {
+        currentSession = { role: "player", username: player.username };
+        showPlayer();
+        return;
+      }
+
+      msg.textContent = "Galat Username ya Password hai.";
+    });
+
+    function logout() {
+      currentSession = null;
+      document.getElementById("loginUser").value = "";
+      document.getElementById("loginPass").value = "";
+      document.getElementById("masterView").classList.add("hidden");
+      document.getElementById("playerView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("roleSub").textContent = "Simulated Demo System";
+      document.getElementById("topRight").innerHTML = `<span class="pill">NB Platform</span>`;
+    }
+
+    function showMaster() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("playerView").classList.add("hidden");
+      document.getElementById("masterView").classList.remove("hidden");
+      document.getElementById("roleSub").textContent = "Master Admin";
+      document.getElementById("topRight").innerHTML = `<span class="pill">Master: ${MASTER_USER}</span>`;
+      renderMaster();
+    }
+
+    function showPlayer() {
+      const p = getPlayer(currentSession.username);
+      if (!p) return logout();
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("masterView").classList.add("hidden");
+      document.getElementById("playerView").classList.remove("hidden");
+      document.getElementById("roleSub").textContent = "Player Portal";
+      document.getElementById("playerWelcome").textContent = `Player ID: ${p.username}`;
+      updatePlayerTopbar(p);
+      setTurboMode(turboGlobal);
+      renderPlayerLogs(p.username);
+    }
+
+    function updatePlayerTopbar(p) {
+      document.getElementById("topRight").innerHTML = `
+        <span class="pill">${p.username}</span>
+        <span class="bal-pill">Bal: ${p.balance}</span>
+      `;
+    }
+
+    function createPlayerId() {
+      const u = document.getElementById("newUsername").value.trim();
+      const pass = document.getElementById("newPassword").value;
+      const bal = Number(document.getElementById("newBalance").value);
+      const msg = document.getElementById("createMsg");
+
+      if (!u || !pass) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = "Username aur Password dono zaroori hain.";
+        return;
+      }
+      if (u.toLowerCase() === MASTER_USER.toLowerCase() || getPlayer(u)) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = "Yeh Username pehle se maujood hai.";
+        return;
+      }
+      const startBal = Number.isFinite(bal) && bal >= 0 ? Math.floor(bal) : 0;
+      state.players.push({ username: u, password: pass, balance: startBal });
+      addLog(u, "CREATE_ID", `Created ID with opening balance ${startBal}`);
+      document.getElementById("newUsername").value = "";
+      document.getElementById("newPassword").value = "";
+      msg.style.color = "#86efac";
+      msg.textContent = `ID "${u}" ban gayi (Balance: ${startBal}).`;
+      renderMaster();
+    }
+
+    function processTx(type) {
+      const u = document.getElementById("txUserSelect").value;
+      const amt = Math.floor(Number(document.getElementById("txAmount").value));
+      const msg = document.getElementById("txMsg");
+      const p = getPlayer(u);
+
+      if (!p || !amt || amt <= 0) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = "Valid player aur positive amount daalein.";
+        return;
+      }
+
+      if (type === "DEPOSIT") {
+        p.balance += amt;
+        addLog(p.username, "DEPOSIT", `+${amt} deposited. New balance: ${p.balance}`);
+        msg.style.color = "#86efac";
+        msg.textContent = `${p.username} ko ${amt} deposit kar diye.`;
+      } else {
+        if (p.balance < amt) {
+          msg.style.color = "#fca5a5";
+          msg.textContent = "Insufficient balance for withdrawal.";
+          return;
+        }
+        p.balance -= amt;
+        addLog(p.username, "WITHDRAW", `-${amt} withdrawn. New balance: ${p.balance}`);
+        msg.style.color = "#fde68a";
+        msg.textContent = `${p.username} se ${amt} withdraw kar liye.`;
+      }
+
+      document.getElementById("txAmount").value = "";
+      renderMaster();
+    }
+
+    function quickAdjust(username, delta) {
+      const p = getPlayer(username);
+      if (!p) return;
+      if (delta < 0 && p.balance < Math.abs(delta)) return;
+      p.balance += delta;
+      addLog(p.username, delta > 0 ? "DEPOSIT" : "WITHDRAW", `${delta > 0 ? "+" : ""}${delta} quick adjust. Bal: ${p.balance}`);
+      renderMaster();
+    }
+
+    function renderMaster() {
+      const sel = document.getElementById("txUserSelect");
+      const prev = sel.value;
+      sel.innerHTML = state.players
+        .map(p => `<option value="${p.username}">${p.username} (Bal: ${p.balance})</option>`)
+        .join("");
+      if (prev && getPlayer(prev)) sel.value = prev;
+
+      const tbody = document.getElementById("usersTableBody");
+      tbody.innerHTML = state.players
+        .map(p => `
+          <tr>
+            <td><b>${p.username}</b></td>
+            <td>${p.password}</td>
+            <td>${p.balance}</td>
+            <td>
+              <button class="green" style="padding:5px 9px;" onclick="quickAdjust('${p.username}', 500)">+500</button>
+              <button class="red" style="padding:5px 9px;" onclick="quickAdjust('${p.username}', -500)">-500</button>
+            </td>
+          </tr>
+        `)
+        .join("");
+
+      document.getElementById("masterLogs").innerHTML = state.logs
+        .map(l => `<div class="log-item">[${l.time}] <b>${l.user}</b> — <span style="color:#fde68a;">${l.type}</span>: ${l.note}</div>`)
+        .join("");
+    }
+
+    function setTurboMode(isTurbo) {
+      turboGlobal = isTurbo;
+      document.getElementById("modeNormalBtn").classList.toggle("active-tab", !isTurbo);
+      document.getElementById("modeTurboBtn").classList.toggle("active-tab", isTurbo);
+      document.getElementById("marketTag").textContent = isTurbo ? "⚡ TURBO" : "STANDARD";
+      document.getElementById("gameModeBadge").textContent = isTurbo ? "⚡ TURBO MODE" : "NORMAL MODE";
+    }
+
+    function placeBackLay(side) {
+      const p = getPlayer(currentSession.username);
+      const stake = Math.floor(Number(document.getElementById("marketStake").value));
+      const pick = document.getElementById("marketPick").value;
+      const resEl = document.getElementById("marketResult");
+      if (!p || !stake || stake <= 0 || p.balance < stake) {
+        resEl.style.color = "#fca5a5";
+        resEl.textContent = "Balance kam hai ya stake galat hai.";
+        return;
+      }
+
+      const isTurbo = turboGlobal;
+      const winProb = isTurbo ? 0.52 : 0.48;
+      const won = Math.random() < winProb;
+      const mult = isTurbo ? 2.1 : 1.9;
+
+      p.balance -= stake;
+      if (won) {
+        const payout = Math.round(stake * mult);
+        p.balance += payout;
+        addLog(p.username, `${side}${isTurbo ? "_TURBO" : ""}`, `Won ${payout} on ${pick} (stake ${stake}). Bal: ${p.balance}`);
+        resEl.style.color = "#86efac";
+        resEl.textContent = `${side} (${pick}) ${isTurbo ? "[TURBO] " : ""}WIN! +${payout} returned.`;
+      } else {
+        addLog(p.username, `${side}${isTurbo ? "_TURBO" : ""}`, `Lost ${stake} on ${pick}. Bal: ${p.balance}`);
+        resEl.style.color = "#fca5a5";
+        resEl.textContent = `${side} (${pick}) ${isTurbo ? "[TURBO] " : ""}LOSS! -${stake}.`;
+      }
+      saveState();
+      updatePlayerTopbar(p);
+      renderPlayerLogs(p.username);
+    }
+
+    function playGame(gameName, forceTurbo) {
+      const p = getPlayer(currentSession.username);
+      const bet = Math.floor(Number(document.getElementById("gameBet").value));
+      const resEl = document.getElementById("gameResult");
+      if (!p || !bet || bet <= 0 || p.balance < bet) {
+        resEl.style.color = "#fca5a5";
+        resEl.textContent = "Balance kam hai ya bet amount galat hai.";
+        return;
+      }
+
+      const turbo = forceTurbo || turboGlobal;
+      const win = Math.random() < (turbo ? 0.52 : 0.48);
+      const mult = turbo ? 2.15 : 1.95;
+
+      p.balance -= bet;
+      if (win) {
+        const winAmt = Math.round(bet * mult);
+        p.balance += winAmt;
+        addLog(p.username, turbo ? "TURBO_GAME" : "GAME", `${gameName}${turbo ? " TURBO" : ""} WIN +${winAmt}. Bal: ${p.balance}`);
+        resEl.style.color = "#86efac";
+        resEl.textContent = `${gameName} ${turbo ? "⚡ TURBO " : ""}WIN! Payout: +${winAmt}`;
+      } else {
+        addLog(p.username, turbo ? "TURBO_GAME" : "GAME", `${gameName}${turbo ? " TURBO" : ""} LOSS -${bet}. Bal: ${p.balance}`);
+        resEl.style.color = "#fca5a5";
+        resEl.textContent = `${gameName} ${turbo ? "⚡ TURBO " : ""}LOSS! -${bet}`;
+      }
+      saveState();
+      updatePlayerTopbar(p);
+      renderPlayerLogs(p.username);
+    }
+
+    function renderPlayerLogs(username) {
+      const mine = state.logs.filter(l => l.user === username);
+      document.getElementById("playerLogs").innerHTML = mine.length
+        ? mine.map(l => `<div class="log-item">[${l.time}] <b>${l.type}</b>: ${l.note}</div>`).join("")
+        : `<div class="muted">Abhi koi activity nahi hai.</div>`;
+    }
+  </script>
+</body>
+</html>
