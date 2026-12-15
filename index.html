@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>NB BET • Exchange</title>
+<style>
+  :root {
+    --navy-top: #1d4264;
+    --navy-dark: #16334e;
+    --drawer-bg: #262f38;
+    --drawer-active: #374350;
+    --teal: #129172;
+    --teal-dark: #0c755b;
+    --back-blue: #1ea1f2;
+    --lay-pink: #f47b96;
+    --win-green-text: #169c46;
+    --win-line-bg: #a3e668;
+    --loss-red-text: #e11d2a;
+    --bg: #e9eef3;
+    --text: #111827;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .amt-win { color: var(--win-green-text) !important; font-weight: 900; }
+  .amt-loss { color: var(--loss-red-text) !important; font-weight: 900; }
+  .amt-label { color: #1e293b; font-weight: 800; }
+
+  /* TOP EXCHANGE HEADER */
+  .ex-top-header {
+    background: var(--navy-top);
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+  }
+  .ex-top-header.master-theme {
+    background: #147a3c;
+  }
+  .ex-hdr-row1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    gap: 8px;
+  }
+  .ex-hdr-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .ex-hdr-right {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .ex-bal-line {
+    font-size: 13px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .ex-bal-line .num-green {
+    color: #4ade80;
+    font-weight: 900;
+  }
+  .ex-hdr-subbar {
+    background: var(--navy-dark);
+    padding: 5px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .ham-btn {
+    background: transparent;
+    color: #fff;
+    border: none;
+    padding: 2px 6px;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .mini-nav-btn {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .logout-btn-3 {
+    background: #ffffff;
+    color: #111827;
+    border: none;
+    border-radius: 4px;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* LOGIN SCREEN */
+  .login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1b2836;
+    padding: 18px;
+  }
+  .login-card {
+    width: 100%;
+    max-width: 390px;
+    background: linear-gradient(180deg, #4b7494 0%, #305573 100%);
+    border-radius: 16px;
+    padding: 26px 20px 22px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    text-align: center;
+    color: #ffffff;
+  }
+  .login-badge {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: #7be3d6;
+    color: #0f293a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 28px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  }
+  .l-field-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.45);
+    padding: 8px 4px;
+    margin-bottom: 14px;
+  }
+  .l-field-inp {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+  }
+  .l-field-inp::placeholder {
+    color: rgba(255,255,255,0.75);
+  }
+  .l-btn-main {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #4b7899, #24455e);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    margin-top: 4px;
+  }
+  .l-forgot-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 14px;
+    color: #e2e8f0;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .l-reset-panel {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.22);
+  }
+  .l-reset-panel.open {
+    display: block;
+  }
+  .l-reset-inp {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 7px;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(15, 23, 42, 0.35);
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 10px;
+    outline: none;
+  }
+  .l-reset-inp::placeholder {
+    color: rgba(255,255,255,0.65);
+  }
+  .l-msg {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 20px;
+    color: #fca5a5;
+  }
+  .l-msg.ok {
+    color: #86efac;
+  }
+  .l-db {
+    font-size: 11px;
+    color: #bae6fd;
+    margin-top: 8px;
+    font-weight: 700;
+  }
+
+  /* SIDE DRAWER */
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 70;
+  }
+  .drawer-backdrop.open { display: block; }
+  .side-drawer {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 270px;
+    height: 100vh;
+    background: var(--drawer-bg);
+    color: #f8fafc;
+    z-index: 75;
+    overflow-y: auto;
+    transition: left 0.22s ease;
+    padding-bottom: 24px;
+  }
+  .side-drawer.open { left: 0; }
+  .drawer-item {
+    padding: 13px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer;
+  }
+  .drawer-item:hover { background: var(--drawer-active); }
+  .drawer-sub-list { background: #1e262e; display: none; }
+  .drawer-sub-list.open { display: block; }
+  .drawer-sub-item {
+    padding: 11px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #e2e8f0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    cursor: pointer;
+  }
+  .drawer-sub-item:hover { background: #2d3946; }
+
+  /* MASTER PANEL */
+  #masterApp { display: none; min-height: 100vh; background: #f3f4f6; padding-bottom: 40px; }
+  .m-wrap { max-width: 760px; margin: 0 auto; padding: 12px; }
+  .m-card-box {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .rep-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .rep-btn {
+    border: 1px solid #16a34a;
+    background: #ffffff;
+    color: #16a34a;
+    border-radius: 5px;
+    padding: 8px 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .rep-btn.active {
+    background: #109e67;
+    color: #ffffff;
+    border-color: #109e67;
+  }
+  .m-stats-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    margin-bottom: 10px;
+  }
+  .m-stats-tbl th, .m-stats-tbl td {
+    border: 1px solid #e5e7eb;
+    padding: 8px;
+    text-align: left;
+    font-size: 12px;
+  }
+  .m-stats-tbl th { font-weight: 800; color: #111827; }
+  .m-stats-tbl td { font-size: 14px; font-weight: 900; }
+
+  .m-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .m-btn-green {
+    background: #109e67;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .m-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; font-size: 12px; font-weight: 700; }
+  .leg-pill { padding: 4px 8px; border-radius: 4px; color: #fff; font-weight: 800; font-size: 11px; }
+
+  .m-user-card {
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .m-act-btns { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+  .act-c { background: #f59e0b; color: #fff; border: none; border-radius: 4px; padding: 6px 11px; font-weight: 800; font-size: 12px; cursor: pointer; }
+  .act-e { background: #109e67; color: #fff; border: none; border-radius: 4px; padding: 6px 11px; font-weight: 800; font-size: 12px; cursor: pointer; }
+  .act-l { background: #5bc0de; color: #fff; border: none; border-radius: 4px; padding: 6px 11px; font-weight: 800; font-size: 12px; cursor: pointer; }
+  .act-a { background: #16a34a; color: #fff; border: none; border-radius: 4px; padding: 6px 11px; font-weight: 800; font-size: 12px; cursor: pointer; }
+  .act-d { background: #fff; color: #ef4444; border: 1px solid #ef4444; border-radius: 4px; padding: 5px 10px; font-weight: 800; font-size: 12px; cursor: pointer; }
+  .m-meta-list { margin-top: 8px; padding-left: 16px; font-size: 13px; color: #334155; line-height: 1.55; }
+
+  .gen-preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 12px;
+  }
+  .gen-preview-table th, .gen-preview-table td {
+    border: 1px solid #e5e7eb;
+    padding: 6px 8px;
+    text-align: center;
+  }
+  .gen-preview-table th { background: #f1f5f9; font-weight: 800; }
+
+  /* BETTOR DASHBOARD */
+  #userApp { display: none; min-height: 100vh; background: var(--bg); padding-bottom: 40px; }
+  .u-wrap { max-width: 760px; margin: 0 auto; padding: 8px 10px; }
+
+  .dash-summary-strip {
+    background: var(--navy-top);
+    color: #ffffff;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.55;
+    margin-bottom: 8px;
+  }
+  .dash-summary-strip .sp { margin-right: 14px; }
+  .promo-3col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .promo-box {
+    border-radius: 4px;
+    overflow: hidden;
+    height: 82px;
+    color: #fff;
+    display: flex;
+    align-items: flex-end;
+    padding: 5px;
+    font-size: 9px;
+    font-weight: 900;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+  }
+  .promo-box span {
+    width: 100%;
+    background: rgba(0,0,0,0.65);
+    padding: 2px 3px;
+    border-radius: 3px;
+    line-height: 1.15;
+  }
+  .race-bar-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #1e293b;
+    padding: 5px 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .race-slot-strip {
+    display: grid;
+    grid-template-columns: 26px repeat(3, 1fr) 26px;
+    background: var(--navy-top);
+    color: #fff;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .race-arrow-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    height: 100%;
+    padding: 8px 0;
+  }
+  .race-slot-cell {
+    text-align: center;
+    padding: 7px 4px;
+    border-right: 1px solid rgba(255,255,255,0.28);
+    cursor: pointer;
+  }
+  .race-slot-cell:nth-of-type(4) { border-right: none; }
+  .race-time { font-size: 13px; font-weight: 800; }
+  .race-venue { font-size: 11px; color: #e2e8f0; margin-top: 1px; }
+
+  .sport-tiles-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin: 8px 0;
+  }
+  .sport-tile-box {
+    background: var(--navy-top);
+    color: #fff;
+    padding: 8px 4px 10px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .sport-tile-box.active-sport { background: #169c46; }
+  .sport-tile-cnt { font-size: 13px; font-weight: 800; text-align: right; padding-right: 6px; }
+  .sport-tile-ico { font-size: 20px; margin: 2px 0; }
+  .sport-tile-lbl { font-size: 13px; font-weight: 700; }
+
+  .match-list-card {
+    background: #ffffff;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    margin-bottom: 10px;
+  }
+  .match-list-hdr {
+    background: #dde3e9;
+    padding: 7px 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1e293b;
+  }
+  .match-row-item {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid #e5e7eb;
+    cursor: pointer;
+  }
+  .match-row-item:last-child { border-bottom: none; }
+  .match-inplay-tag {
+    width: 58px;
+    background: #169c46;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 3px;
+    line-height: 1.25;
+  }
+  .match-row-body {
+    flex: 1;
+    padding: 7px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .match-teams-txt { font-size: 14px; font-weight: 700; color: #111827; line-height: 1.35; }
+  .match-badges-col { text-align: right; }
+  .m-mini-pill {
+    display: inline-block;
+    background: #169c46;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 1px 4px;
+    border-radius: 3px;
+    margin-left: 2px;
+  }
+  .match-vol-num { font-size: 13px; font-weight: 700; color: #334155; margin-top: 3px; }
+
+  .lobby-shell {
+    background: #f3f5f7;
+    border-radius: 6px;
+    padding: 8px;
+    margin-top: 8px;
+  }
+  .top-cat-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 2px 10px;
+    scrollbar-width: none;
+  }
+  .top-cat-bar::-webkit-scrollbar { display: none; }
+  .cat-pill-tab {
+    flex: 0 0 auto;
+    background: #149a68;
+    color: #ffffff;
+    border: none;
+    border-radius: 16px 16px 2px 2px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .cat-pill-tab.active {
+    background: #0d7a51;
+    box-shadow: inset 0 -4px 0 #cbd5e1;
+  }
+  .games-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .game-tile-card {
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+  }
+  .game-tile-art {
+    height: 110px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    padding: 6px;
+    text-align: center;
+  }
+  .game-tile-label {
+    background: #ffffff;
+    color: #149a68;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+    padding: 9px 6px;
+  }
+
+  /* EVENT HEADER CARD */
+  .event-hero-card {
+    background: var(--navy-top);
+    color: #ffffff;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+  }
+  .event-meta-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #cbd5e1;
+  }
+  .event-status-badge-inplay {
+    color: #22c55e;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+  }
+  .event-status-badge-closed {
+    color: #22c55e;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+  }
+  .event-main-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-top: 2px;
+  }
+  .event-elapsed-txt {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-top: 4px;
+  }
+  .keep-awake-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  .keep-awake-sq {
+    width: 15px;
+    height: 15px;
+    background: #ffffff;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .filter-pills-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .flt-pill {
+    background: #169c46;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* CHOTI CARD SCREEN (1 -> 2 -> 3 -> 4 STACKED / OVERLAPPING FLIP) */
+  @keyframes miniCardPop {
+    0% { transform: translateY(-10px) scale(0.82) rotateY(35deg); opacity: 0.35; }
+    100% { transform: translateY(0) scale(1) rotateY(0deg); opacity: 1; }
+  }
+  .mini-card-table-screen {
+    background: radial-gradient(circle at top, #133824, #07140d);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    border-radius: 8px;
+    padding: 9px 10px;
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+  .mini-table-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #a7f3d0;
+    margin-bottom: 7px;
+  }
+  .stacked-cards-track {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 4px 2px 2px;
+    min-height: 62px;
+  }
+  .stack-card-unit {
+    width: 44px;
+    height: 58px;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #0f172a;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 5px;
+    font-weight: 900;
+    margin-left: -8px;
+    box-shadow: -2px 3px 8px rgba(0,0,0,0.45);
+    border: 1px solid #cbd5e1;
+    animation: miniCardPop 0.28s ease;
+    position: relative;
+  }
+  .stack-card-unit:first-child { margin-left: 0; }
+  .stack-card-unit.red { color: #dc2626; }
+  .stack-card-unit.closed-back {
+    background: repeating-linear-gradient(45deg, #1d4ed8, #1d4ed8 5px, #1e3a8a 5px, #1e3a8a 10px);
+    color: #bfdbfe;
+    border-color: #60a5fa;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+  .stack-card-unit.active-latest {
+    transform: translateY(-4px) scale(1.05);
+    border: 2px solid #4ade80;
+    z-index: 5;
+  }
+  .sc-top { font-size: 10px; line-height: 1; }
+  .sc-mid { font-size: 15px; text-align: center; line-height: 1; }
+  .sc-bot { font-size: 9px; color: #64748b; text-align: right; line-height: 1; }
+
+  .card-drawn-banner {
+    background: rgba(255,255,255,0.1);
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fef08a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+    margin-left: 10px;
+  }
+
+  /* CRICKET SCORE + FULL MENU (OVERS / WICKET HISTORY / BALLS BOWLED) */
+  .score-strip-box {
+    background: var(--navy-top);
+    color: #ffffff;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .score-line-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .single-tag-txt {
+    color: #22c55e;
+    font-size: 14px;
+    font-weight: 900;
+  }
+  .crk-menu-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .crk-menu-btn {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 4px;
+    padding: 5px 4px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+  }
+  .crk-menu-btn.active {
+    background: #169c46;
+    border-color: #22c55e;
+  }
+  .crk-detail-panel {
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 7px 8px;
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  /* MARKET BLOCK & ROWS */
+  .mkt-block {
+    background: #eef2f6;
+    margin-bottom: 8px;
+  }
+  .mkt-head-bar {
+    background: var(--navy-top);
+    color: #ffffff;
+    display: grid;
+    grid-template-columns: 1fr 76px 76px;
+    align-items: center;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .mkt-title-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .mkt-head-bar span:nth-child(2),
+  .mkt-head-bar span:nth-child(3) {
+    text-align: center;
+  }
+
+  .runner-row {
+    display: grid;
+    grid-template-columns: 1fr 76px 76px;
+    align-items: stretch;
+    background: #eef2f6;
+    border-bottom: 1px solid #d1d9e0;
+    min-height: 54px;
+  }
+  .runner-row.final-winner-line {
+    background: var(--win-line-bg) !important;
+  }
+  .runner-row.final-loser-line {
+    background: #fde2e4 !important;
+  }
+  .runner-info {
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .runner-name-line {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .fav-tag {
+    font-size: 10px;
+    font-weight: 900;
+    background: #169c46;
+    color: #fff;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .silk-sq {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #475569;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .runner-sub {
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  .bl-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin: 2px;
+    border-radius: 2px;
+    user-select: none;
+  }
+  .back-cell { background: var(--back-blue); color: #0f172a; }
+  .lay-cell { background: var(--lay-pink); color: #0f172a; }
+  .bl-odds { font-size: 14px; font-weight: 900; line-height: 1.15; }
+  .bl-size { font-size: 10px; font-weight: 700; color: #1e293b; margin-top: 1px; }
+
+  .status-overlay-cell {
+    grid-column: span 2;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    margin: 2px;
+    border-radius: 2px;
+  }
+  .status-closed-txt { color: #e11d2a; }
+  .status-ball-txt { color: #e11d2a; }
+
+  .tv-bottom-bar {
+    background: #169c46;
+    color: #ffffff;
+    text-align: center;
+    padding: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    border-radius: 4px;
+    margin-top: 8px;
+    cursor: pointer;
+  }
+
+  /* MODALS & DARK INPUTS SO TEXT IS NEVER WHITE-ON-WHITE */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 80;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 440px;
+    padding: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+  .modal-box input,
+  .modal-box select,
+  .modal-box textarea {
+    color: #0f172a !important;
+    background: #ffffff !important;
+    border: 1px solid #94a3b8 !important;
+  }
+  .modal-box input::placeholder {
+    color: #64748b !important;
+  }
+  .slip-top-bar { height: 6px; border-radius: 4px; margin-bottom: 10px; }
+  .slip-runner-title { text-align: center; font-size: 16px; font-weight: 900; margin-bottom: 10px; }
+  .slip-math-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+  }
+  .slip-ctrl-row { display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .odds-stepper { display: flex; align-items: center; gap: 6px; }
+  .step-btn {
+    width: 40px; height: 40px; border: 1px solid #cbd5e1; background: #e2e8f0;
+    border-radius: 6px; font-size: 18px; font-weight: 900; cursor: pointer;
+  }
+  .slip-inp {
+    width: 100%; height: 40px; border: 1px solid #cbd5e1; border-radius: 6px;
+    padding: 0 10px; font-size: 15px; font-weight: 800; text-align: center;
+  }
+  .quick-chips-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .q-chip {
+    background: #64748b; color: #fff; border: none; border-radius: 6px;
+    padding: 9px 4px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .slip-footer-btns { display: flex; align-items: center; gap: 10px; }
+  .btn-close-slip {
+    background: #ef4444; color: #fff; border: none; border-radius: 6px;
+    padding: 10px 16px; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .btn-submit-slip {
+    background: #22c55e; color: #fff; border: none; border-radius: 6px;
+    padding: 10px 18px; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .slip-pl-preview { font-size: 13px; font-weight: 900; margin-left: auto; }
+</style>
+</head>
+<body>
+
+<!-- SIDE DRAWER -->
+<div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+<aside id="sideDrawer" class="side-drawer">
+  <div class="drawer-item" onclick="goUserHome();closeDrawer()"><span>◔ Dashboard / Lobby</span></div>
+  <div class="drawer-item" onclick="openSettlementStatementModal();closeDrawer()"><span>📄 Settlement Statement (All Rounds)</span></div>
+  <div class="drawer-item" onclick="openRoom('teenpatti_exch');closeDrawer()"><span>★ Star Casino</span></div>
+  <div class="drawer-item" onclick="openRoom('holdem_exch');closeDrawer()"><span>🌐 World Casino</span></div>
+  <div class="drawer-item" onclick="openRoom('hilo_exch');closeDrawer()"><span>🌐 BetFair Games</span></div>
+  <div class="drawer-item" onclick="openRoom('crk_sa_ban');closeDrawer()"><span>⚽ Soccer</span><span>&lt;</span></div>
+  <div class="drawer-item" onclick="openRoom('crk_bne_sys');closeDrawer()"><span>🎾 Tennis</span><span>&lt;</span></div>
+  <div class="drawer-item" onclick="toggleSubMenu('crkSubMenu')">
+    <span>🏏 Cricket</span>
+    <span id="crkArrow">∨</span>
+  </div>
+  <div id="crkSubMenu" class="drawer-sub-list open">
+    <div class="drawer-sub-item" onclick="openRoom('crk_sa_ban');closeDrawer()">South Africa v Bangladesh</div>
+    <div class="drawer-sub-item" onclick="openRoom('crk_sa_aus');closeDrawer()">South Africa V Australia</div>
+    <div class="drawer-sub-item" onclick="openRoom('crk_eng_sl');closeDrawer()">England V Sri Lanka</div>
+    <div class="drawer-sub-item" onclick="openRoom('crk_bne_sys');closeDrawer()">Brisbane Heat v Sydney Sixers</div>
+    <div class="drawer-sub-item" onclick="openRoom('crk_syd_ade');closeDrawer()">Sydney Thunder v Adelaide Strikers</div>
+  </div>
+  <div class="drawer-item" onclick="openRoom('race_dunstall');closeDrawer()"><span>🏇 Horse Race</span><span>&lt;</span></div>
+  <div class="drawer-item" onclick="openRoom('race_gunnedah');closeDrawer()"><span>🐕 Grey Hound</span><span>&lt;</span></div>
+</aside>
+
+<!-- LOGIN VIEW -->
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="login-badge">NB</div>
+    <div style="font-size:20px;font-weight:800;">NB BET • nbbet.io</div>
+    <div style="font-size:14px;color:#e2e8f0;margin-bottom:18px;">Master &amp; Bettor Login</div>
+
+    <div class="l-field-box">
+      <span>👤</span>
+      <input id="uInput" class="l-field-inp" type="text" value="nazakat_admin" placeholder="Username" autocomplete="off" onkeydown="if(event.key==='Enter')doLogin()" />
+    </div>
+
+    <div class="l-field-box">
+      <span>🔒</span>
+      <input id="pInput" class="l-field-inp" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()" />
+    </div>
+
+    <button class="l-btn-main" type="button" onclick="doLogin()">Login</button>
+
+    <span class="l-forgot-link" onclick="toggleResetPanel()">Forgot / Reset Master Password</span>
+
+    <div id="resetPanel" class="l-reset-panel">
+      <input id="recKeyInp" class="l-reset-inp" type="text" placeholder="Enter recovery key (default: NB786)" />
+      <input id="newMasterPassInp" class="l-reset-inp" type="text" placeholder="Enter new Master password" />
+      <button class="l-btn-main" type="button" onclick="resetMasterPasswordNow()">Reset Master Password</button>
+    </div>
+
+    <div id="lMsg" class="l-msg"></div>
+    <div id="lDbStatus" class="l-db">Sync: Connecting...</div>
+  </div>
+</div>
+
+<!-- MASTER PANEL -->
+<div id="masterApp">
+  <header class="ex-top-header master-theme">
+    <div class="ex-hdr-row1">
+      <div class="ex-hdr-left">
+        <button type="button" class="ham-btn" onclick="openDrawer()">☰</button>
+        <span>Nazaqat@1 (Master)</span>
+      </div>
+      <div class="ex-hdr-right">
+        <div class="ex-bal-line">B: <span class="num-green" id="mTopBal">0</span> | Exp: <span id="mTopExp">0</span></div>
+        <div style="font-size:11px;color:#fef08a;">Odds #: <span id="mTopSeed">108</span></div>
+      </div>
+    </div>
+    <div class="ex-hdr-subbar">
+      <button type="button" class="mini-nav-btn" onclick="openSettlementStatementModal()">Settlement Statement</button>
+      <button type="button" class="logout-btn-3" onclick="doLogout()">Logout</button>
+    </div>
+  </header>
+  <div class="m-wrap" id="masterContentArea"></div>
+</div>
+
+<!-- BETTOR DASHBOARD -->
+<div id="userApp">
+  <header class="ex-top-header">
+    <div class="ex-hdr-row1">
+      <div class="ex-hdr-left">
+        <button type="button" class="ham-btn" onclick="openDrawer()">☰</button>
+        <span onclick="goUserHome()" style="cursor:pointer;">Dashboard</span>
+      </div>
+      <div class="ex-hdr-right">
+        <div class="ex-bal-line">
+          B: Rs. <span class="num-green" id="uBalVal">0</span> | L: <span id="uLiabVal">0</span> <span id="uNameBadge"></span> ▾
+        </div>
+      </div>
+    </div>
+    <div class="ex-hdr-subbar">
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="mini-nav-btn" onclick="goUserHome()">Dashboard</button>
+        <button type="button" class="mini-nav-btn" onclick="openSettlementStatementModal()">Settlement Statement</button>
+      </div>
+      <button type="button" class="logout-btn-3" onclick="doLogout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="u-wrap" id="userContentArea"></div>
+</div>
+
+<!-- BET SLIP MODAL -->
+<div id="betSlipModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div id="slipBar" class="slip-top-bar"></div>
+    <div id="slipRunnerName" class="slip-runner-title">Runner</div>
+    <div class="slip-math-box">
+      <span>BACK: Win = Stake×(Odds-1)</span>
+      <span>LAY: Liab = Stake×(Odds-1)</span>
+    </div>
+
+    <div class="slip-ctrl-row">
+      <strong style="font-size:14px;">ODDS</strong>
+      <div class="odds-stepper">
+        <button class="step-btn" type="button" onclick="stepSlipOdds(-0.05)">-</button>
+        <input id="slipOddsInput" class="slip-inp" type="number" step="0.01" oninput="updateSlipPreview()" />
+        <button class="step-btn" type="button" onclick="stepSlipOdds(0.05)">+</button>
+      </div>
+    </div>
+
+    <div class="slip-ctrl-row">
+      <strong style="font-size:14px;">Amount</strong>
+      <input id="slipAmtInput" class="slip-inp" type="number" oninput="updateSlipPreview()" />
+    </div>
+
+    <div class="quick-chips-grid">
+      <button class="q-chip" type="button" onclick="setSlipAmt(500)">500</button>
+      <button class="q-chip" type="button" onclick="setSlipAmt(1000)">1,000</button>
+      <button class="q-chip" type="button" onclick="setSlipAmt(1500)">1,500</button>
+      <button class="q-chip" type="button" onclick="setSlipAmt(2000)">2,000</button>
+      <button class="q-chip" type="button" onclick="addSlipAmt(2500)">+2,500</button>
+      <button class="q-chip" type="button" onclick="addSlipAmt(3000)">+3,000</button>
+      <button class="q-chip" type="button" onclick="addSlipAmt(7500)">+7,500</button>
+      <button class="q-chip" type="button" onclick="addSlipAmt(10000)">+10,000</button>
+    </div>
+
+    <div class="slip-footer-btns">
+      <button class="btn-close-slip" type="button" onclick="closeBetSlip()">Close</button>
+      <button class="btn-submit-slip" type="button" onclick="submitExchangeBet()">Submit</button>
+      <span id="slipPreviewText" class="slip-pl-preview">0 / -0</span>
+    </div>
+  </div>
+</div>
+
+<!-- GENERAL / SETTLEMENT MODAL -->
+<div id="actionModal" class="modal-backdrop">
+  <div id="actionModalBox" class="modal-box"></div>
+</div>
+
+<script>
+const FB_URL = "https://nbbet-live-default-rtdb.firebaseio.com";
+const DB_ROOT = "nb_bet_exch_v16";
+const MASTER_KEY = "nazakat_admin";
+const DEFAULT_MASTER_PASS = "Nz7Kp2vQx9";
+const RECOVERY_KEY = "NB786";
+const WIN_PROBABILITY = 0.20;
+
+/* GLOBAL SHARED CLOCK */
+const STEP_MS = 7000;
+const STANDARD_GAME_STEPS = 4;
+const HILO_STEPS = 11;
+const CRICKET_STEPS = 6;
+const FINAL_HOLD_MS = 5000;
+
+function freshSystemState() {
+  return {
+    master: {
+      name: "Nazaqat@1",
+      pass: DEFAULT_MASTER_PASS,
+      creditReceived: 200000,
+      cash: -199960,
+      balance: 0,
+      exp: 0,
+      oddsNumberSeed: 108,
+      oddsSpread: 0.04
+    },
+    users: {
+      "@floki00@": { pass: "123", active: true, credit: 0, balance: 0, pnl: 0, share: 0, liable: 0, ledger: [], settlements: [] },
+      "@Gull00@": { pass: "123", active: true, credit: 15000, balance: 15000, pnl: 5000, share: 0, liable: 0, ledger: [], settlements: [] },
+      "@Ali00@": { pass: "123", active: true, credit: 9530, balance: 9530, pnl: 0, share: 0, liable: 0, ledger: [], settlements: [] },
+      "Dua786@": { pass: "123", active: true, credit: 10000, balance: 10000, pnl: 0, share: 0, liable: 0, ledger: [], settlements: [] }
+    },
+    settlements: [],
+    txQueue: {}
+  };
+}
+
+let sys = freshSystemState();
+let sessionUser = null;
+let selectedGameCat = "Lobby";
+let selectedSportFilter = "Inplay";
+let activeRoomId = null;
+let masterReportTab = "Accounts";
+let masterSearchQuery = "";
+let cricketSubMenu = "overs";
+
+let clockLoopId = null;
+let lastObservedClockKey = "";
+let roomRunners = [];
+let settledRoundWinners = {};
+let slipContext = null;
+
+function isTargetedSingleLineGame(roomId) {
+  if (!roomId) return false;
+  return (
+    roomId.includes("baccarat") ||
+    roomId.includes("hilo") ||
+    roomId.includes("blackjack")
+  );
+}
+
+const LOBBY_TABS_EXACT = [
+  "Lobby", "Hold'em", "Turbo Hold'em", "BlackJack", "Turbo BlackJack",
+  "Baccarat", "Turbo Baccarat", "Hi Lo", "Turbo HiLo", "Omaha Hi",
+  "Derby Race", "Derby Race Turbo"
+];
+
+const LOBBY_CARDS_EXACT = [
+  { id: "holdem_exch", name: "Hold'em", cat: "Hold'em", bg: "linear-gradient(135deg,#0f172a,#1e3a8a)", art: "♠ ♥ A Texas Hold'em", sub: "1→2→3→4 CARDS • LIVE ODDS" },
+  { id: "turbo_holdem", name: "Turbo Hold'em", cat: "Turbo Hold'em", bg: "linear-gradient(135deg,#111827,#374151)", art: "TURBO POKER", sub: "FAST EXCHANGE TABLE" },
+  { id: "blackjack_exch", name: "BlackJack", cat: "BlackJack", bg: "linear-gradient(135deg,#14532d,#052e16)", art: "A♠ J♣ BLACK JACK", sub: "PLAYERS + DEALER/TIE" },
+  { id: "turbo_blackjack", name: "Turbo BlackJack", cat: "Turbo BlackJack", bg: "linear-gradient(135deg,#166534,#14532d)", art: "American BlackJack Turbo", sub: "PLAYERS + DEALER/TIE" },
+  { id: "baccarat_exch", name: "Baccarat", cat: "Baccarat", bg: "linear-gradient(135deg,#451a03,#78350f)", art: "♠ Baccarat", sub: "HANDS + TIE LINE" },
+  { id: "turbo_baccarat", name: "Turbo Baccarat", cat: "Turbo Baccarat", bg: "linear-gradient(135deg,#14532d,#365314)", art: "BACCARAT VIP", sub: "HANDS + TIE LINE" },
+  { id: "hilo_exch", name: "Hi Lo", cat: "Hi Lo", bg: "linear-gradient(135deg,#0284c7,#0369a1)", art: "HI LO DICE", sub: "1..11 & CARD RUNS" },
+  { id: "turbo_hilo", name: "Turbo HiLo", cat: "Turbo HiLo", bg: "linear-gradient(135deg,#f59e0b,#d97706)", art: "Hi • Hilo Turbo", sub: "A ↑ ♥ ↓ TURBO" },
+  { id: "omaha_exch", name: "Omaha Hi", cat: "Omaha Hi", bg: "linear-gradient(135deg,#7f1d1d,#450a0a)", art: "OMAHA", sub: "4 HOLE CARDS HI" },
+  { id: "derby_exch", name: "Derby Race", cat: "Derby Race", bg: "linear-gradient(135deg,#4d7c0f,#1a2e05)", art: "DERBY RACE", sub: "TURF RUNNERS" },
+  { id: "turbo_derby", name: "Derby Race Turbo", cat: "Derby Race Turbo", bg: "linear-gradient(135deg,#3f6212,#14532d)", art: "DERBY RACE TURBO", sub: "FAST TRACK RUNNERS" }
+];
+
+const CRICKET_MATCHES = [
+  {
+    id: "crk_sa_ban",
+    title: "South Africa v Bangladesh",
+    teams: ["South Africa", "Bangladesh"],
+    silks: ["#ef4444", "#16a34a"],
+    scoreTxt: "SA 258/7 (46.5)   CRR: 5.51   Target: 272",
+    overTxt: "This Over : 4 0 6 1 1",
+    rrTxt: "14 of 19 balls   RRR: 4.42",
+    ballsBowled: 281,
+    oversBowled: "46.5 / 50.0",
+    wicketsHistory: "1. Markram (18) • 2. Bavuma (34) • 3. De Kock (62) • 4. Klaasen (49) • 5. Miller (27) • 6. Stubbs (19) • 7. Jansen (12)",
+    vol: "22.2M"
+  },
+  {
+    id: "crk_sa_aus",
+    title: "South Africa V Australia",
+    teams: ["South Africa", "Australia", "The Draw"],
+    silks: ["#16a34a", "#facc15", "#e2e8f0"],
+    scoreTxt: "SA 184/4 (31.2)   CRR: 5.87   Target: 295",
+    overTxt: "This Over : 1 4 0 2 1 W",
+    rrTxt: "112 balls left   RRR: 5.95",
+    ballsBowled: 188,
+    oversBowled: "31.2 / 50.0",
+    wicketsHistory: "1. Rickelton (24) • 2. Bavuma (41) • 3. Rassie (38) • 4. Klaasen (22)",
+    vol: "403,762,998"
+  },
+  {
+    id: "crk_eng_sl",
+    title: "England V Sri Lanka",
+    teams: ["England", "Sri Lanka", "The Draw"],
+    silks: ["#2563eb", "#0284c7", "#e2e8f0"],
+    scoreTxt: "ENG 212/5 (38.4)   CRR: 5.48   Target: 264",
+    overTxt: "This Over : 0 1 6 0 2 1",
+    rrTxt: "68 balls left   RRR: 4.58",
+    ballsBowled: 232,
+    oversBowled: "38.4 / 50.0",
+    wicketsHistory: "1. Salt (15) • 2. Duckett (48) • 3. Root (55) • 4. Brook (31) • 5. Buttler (19)",
+    vol: "37,980,987"
+  }
+];
+
+const RACE_ROOMS = {
+  race_dunstall: {
+    title: "4:18 pm Dunstall Park 7th Dec",
+    subMeta: "2 minutes ago | Dec 7 4:18 pm | Winners: 1",
+    elapsed: "Elapsed : 00:01:57",
+    marketTitle: "A5 480M (MaxBet: 50K)",
+    runners: [
+      { id: "r1", name: "1. Roanna Dizzy", silk: "#ef4444" },
+      { id: "r2", name: "2. Coat Of Red", silk: "#2563eb" },
+      { id: "r3", name: "3. Bannan Dubhg", silk: "#ffffff" },
+      { id: "r4", name: "4. Headford Minella", silk: "#111827" },
+      { id: "r5", name: "5. Racecourse Pluto", silk: "#facc15" }
+    ]
+  },
+  race_gunnedah: {
+    title: "5:35 pm Gunnedah (AU)",
+    subMeta: "Live Grey Hound | Winners: 1",
+    elapsed: "Elapsed : 00:00:48",
+    marketTitle: "GRADE 5 431M (MaxBet: 50K)",
+    runners: [
+      { id: "g1", name: "1. Swift Larkana", silk: "#ef4444" },
+      { id: "g2", name: "2. Blue Horizon", silk: "#2563eb" },
+      { id: "g3", name: "3. White Arrow", silk: "#ffffff" },
+      { id: "g4", name: "4. Midnight Dash", silk: "#111827" }
+    ]
+  }
+};
+
+function formatAmountAndOutcome(stakeAmt, netVal, opts = {}) {
+  const st = Number(stakeAmt || 0);
+  const net = Number(netVal || 0);
+  const netFormatted = (net >= 0 ? "+" : "") + net.toLocaleString();
+
+  if (opts.isWinner) {
+    if (st <= 0) {
+      return `<span class="amt-win">WINNER ✓</span>`;
+    }
+    const winAmt = net > 0 ? net : Math.abs(net);
+    return `<span class="amt-win">WINNER ✓ • Amount: ${st.toLocaleString()} • Winner Amount: +${winAmt.toLocaleString()}</span>`;
+  }
+
+  if (opts.isFinalLossLine) {
+    const lossVal = net < 0 ? netFormatted : "-" + Math.max(st, Math.abs(net)).toLocaleString();
+    if (st > 0) {
+      return `<span class="amt-loss">Loss • Amount: ${st.toLocaleString()} • Loss Amount: ${lossVal}</span>`;
+    }
+    return `<span class="amt-loss">Loss</span>`;
+  }
+
+  if (st > 0) {
+    const label = net >= 0 ? "Winner Amount" : "Loss Amount";
+    const netCls = net >= 0 ? "amt-win" : "amt-loss";
+    return `<span class="amt-label">Amount: ${st.toLocaleString()}</span> • <span class="${netCls}">${label}: ${netFormatted}</span>`;
+  }
+
+  const label = net >= 0 ? "Winner Amount" : "Loss Amount";
+  const netCls = net >= 0 ? "amt-win" : "amt-loss";
+  return `<span class="${netCls}">${label}: ${netFormatted}</span>`;
+}
+
+/* DYNAMIC ODDS PER CARD STEP:
+   Har card open hone par favourite (e.g. 1.80) aur baqi numbers (6.80, 10.00, etc.) uper neechay hotay hain */
+function computeStepShuffledBackLay(numSeed, cycleIndex, stepIndex, runnerIndex, totalCount, spread = 0.04) {
+  const sp = Math.max(0.01, Math.min(0.5, Number(spread) || 0.04));
+  const rotation = (Number(numSeed || 108) + cycleIndex * 3 + stepIndex * 5) % Math.max(1, totalCount);
+  const rankPos = (runnerIndex + rotation) % Math.max(1, totalCount);
+
+  const tierTable = [1.80, 2.65, 4.20, 6.80, 10.00, 14.50, 19.00];
+  let baseBack = tierTable[rankPos % tierTable.length];
+  if (rankPos >= tierTable.length) {
+    baseBack = +(18.0 + (rankPos - tierTable.length + 1) * 4.5).toFixed(2);
+  }
+  const microShift = (((stepIndex * 7 + runnerIndex * 13) % 5) - 2) * 0.04;
+  baseBack = Math.max(1.25, +(baseBack + microShift).toFixed(2));
+  const layOdds = +(baseBack + sp).toFixed(2);
+  const sizeVal = (((Number(numSeed || 108) + stepIndex * 41 + (runnerIndex + 1) * 173) % 900) + 150);
+  return { back: baseBack, lay: layOdds, size: sizeVal.toLocaleString(), isFav: rankPos === 0 };
+}
+
+function getStepsCountForRoom(roomId) {
+  if (!roomId) return STANDARD_GAME_STEPS;
+  if (roomId.startsWith("crk_")) return CRICKET_STEPS;
+  if (roomId.includes("hilo")) return HILO_STEPS;
+  return STANDARD_GAME_STEPS;
+}
+
+function getGlobalRoomSnapshot(roomId, nowMs = Date.now()) {
+  const stepsCount = getStepsCountForRoom(roomId);
+  const activePlayMs = stepsCount * STEP_MS;
+  const totalCycleMs = activePlayMs + FINAL_HOLD_MS;
+
+  const roomOffset = [...roomId].reduce((acc, ch) => acc + ch.charCodeAt(0) * 137, 0);
+  const shiftedNow = nowMs + roomOffset;
+  const cycleIndex = Math.floor(shiftedNow / totalCycleMs) + 1;
+  const posInCycle = shiftedNow % totalCycleMs;
+
+  if (posInCycle < activePlayMs) {
+    const stepIndex = Math.floor(posInCycle / STEP_MS) + 1;
+    const secLeft = Math.max(1, Math.ceil((stepIndex * STEP_MS - posInCycle) / 1000));
+    return { cycleIndex, stepIndex, stepsCount, isFinalWinner: false, secLeft };
+  } else {
+    const secLeft = Math.max(1, Math.ceil((totalCycleMs - posInCycle) / 1000));
+    return { cycleIndex, stepIndex: stepsCount, stepsCount, isFinalWinner: true, secLeft };
+  }
+}
+
+/* DRAWER */
+function openDrawer() {
+  document.getElementById("drawerBackdrop").classList.add("open");
+  document.getElementById("sideDrawer").classList.add("open");
+}
+function closeDrawer() {
+  document.getElementById("drawerBackdrop").classList.remove("open");
+  document.getElementById("sideDrawer").classList.remove("open");
+}
+function toggleSubMenu(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle("open");
+  const arr = document.getElementById("crkArrow");
+  if (arr) arr.textContent = el.classList.contains("open") ? "∨" : "<";
+}
+
+/* STORAGE & REALTIME SYNC */
+function saveSysLocal() {
+  localStorage.setItem(DB_ROOT + "_data", JSON.stringify(sys));
+}
+
+async function syncCloudNow() {
+  try {
+    const r = await fetch(`${FB_URL}/${DB_ROOT}.json?t=${Date.now()}`);
+    if (!r.ok) throw new Error("err");
+    const cloud = await r.json();
+    const dbEl = document.getElementById("lDbStatus");
+    if (dbEl) dbEl.textContent = "Sync: Live Realtime";
+
+    if (cloud && cloud.users) {
+      Object.keys(cloud.users).forEach(uk => {
+        if (!sys.users[uk]) {
+          sys.users[uk] = cloud.users[uk];
+        } else if (sessionUser !== uk) {
+          sys.users[uk].balance = Number(cloud.users[uk].balance ?? sys.users[uk].balance);
+          sys.users[uk].credit = Number(cloud.users[uk].credit ?? sys.users[uk].credit);
+          sys.users[uk].pnl = Number(cloud.users[uk].pnl ?? sys.users[uk].pnl);
+          sys.users[uk].active = cloud.users[uk].active !== false;
+          if (cloud.users[uk].pass) sys.users[uk].pass = cloud.users[uk].pass;
+          if (Array.isArray(cloud.users[uk].ledger)) sys.users[uk].ledger = cloud.users[uk].ledger;
+          if (Array.isArray(cloud.users[uk].settlements)) sys.users[uk].settlements = cloud.users[uk].settlements;
+        }
+      });
+
+      if (cloud.master && sessionUser !== "MASTER") {
+        sys.master.balance = Number(cloud.master.balance ?? sys.master.balance);
+        sys.master.creditReceived = Number(cloud.master.creditReceived ?? sys.master.creditReceived);
+        sys.master.cash = Number(cloud.master.cash ?? sys.master.cash);
+        if (cloud.master.pass) sys.master.pass = cloud.master.pass;
+        if (cloud.master.oddsNumberSeed !== undefined) sys.master.oddsNumberSeed = Number(cloud.master.oddsNumberSeed);
+        if (cloud.master.oddsSpread !== undefined) sys.master.oddsSpread = Number(cloud.master.oddsSpread);
+      }
+
+      if (Array.isArray(cloud.settlements) && cloud.settlements.length > (sys.settlements || []).length) {
+        sys.settlements = cloud.settlements;
+      }
+
+      if (cloud.txQueue) {
+        let applied = false;
+        Object.keys(cloud.txQueue).forEach(txId => {
+          const tx = cloud.txQueue[txId];
+          const markKey = DB_ROOT + "_tx_" + txId;
+          if (tx && !localStorage.getItem(markKey)) {
+            localStorage.setItem(markKey, "1");
+            if (tx.target === "MASTER") {
+              if (tx.kind === "deposit") sys.master.balance = +(Number(sys.master.balance || 0) + Number(tx.amt || 0)).toFixed(2);
+              if (tx.kind === "withdraw") sys.master.balance = Math.max(0, +(Number(sys.master.balance || 0) - Number(tx.amt || 0)).toFixed(2));
+              applied = true;
+            } else if (sys.users[tx.target]) {
+              const uObj = sys.users[tx.target];
+              if (tx.kind === "deposit") {
+                uObj.balance = +(Number(uObj.balance || 0) + Number(tx.amt || 0)).toFixed(2);
+                uObj.credit = +(Number(uObj.credit || 0) + Number(tx.amt || 0)).toFixed(2);
+              } else if (tx.kind === "withdraw") {
+                uObj.balance = Math.max(0, +(Number(uObj.balance || 0) - Number(tx.amt || 0)).toFixed(2));
+              }
+              applied = true;
+            }
+          }
+        });
+        if (applied) {
+          saveSysLocal();
+          refreshUserHeader();
+        }
+      }
+
+      saveSysLocal();
+      refreshUserHeader();
+      refreshMasterHeader();
+      if (sessionUser === "MASTER") renderMasterPanel();
+    } else {
+      await pushSysCloud();
+    }
+  } catch (e) {
+    const dbEl = document.getElementById("lDbStatus");
+    if (dbEl) dbEl.textContent = "Sync: Local + Cloud Ready";
+  }
+}
+
+async function pushSysCloud() {
+  try {
+    await fetch(`${FB_URL}/${DB_ROOT}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(sys)
+    });
+  } catch (e) {}
+}
+
+async function pushUserCloud(uname) {
+  if (!sys.users[uname]) return;
+  try {
+    await fetch(`${FB_URL}/${DB_ROOT}/users/${encodeURIComponent(uname)}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(sys.users[uname])
+    });
+  } catch (e) {}
+}
+
+async function emitQueueTx(target, kind, amt, note = "") {
+  const txId = "q_" + Date.now() + "_" + Math.floor(Math.random() * 99999);
+  localStorage.setItem(DB_ROOT + "_tx_" + txId, "1");
+  try {
+    await fetch(`${FB_URL}/${DB_ROOT}/txQueue/${txId}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ target, kind, amt: Number(amt), note, ts: Date.now() })
+    });
+  } catch (e) {}
+}
+
+/* REAL-TIME DEPOSIT & WITHDRAW */
+async function applyBalanceTransaction(target, kind, amt, note = "") {
+  const numAmt = Number(amt);
+  if (!numAmt || numAmt <= 0) return false;
+
+  if (target === "MASTER") {
+    if (kind === "deposit") {
+      sys.master.balance = +(Number(sys.master.balance || 0) + numAmt).toFixed(2);
+      sys.master.creditReceived = +(Number(sys.master.creditReceived || 0) + numAmt).toFixed(2);
+    } else if (kind === "withdraw") {
+      if (Number(sys.master.balance || 0) < numAmt) {
+        alert("Master balance withdraw amount se kam hai.");
+        return false;
+      }
+      sys.master.balance = +(Number(sys.master.balance || 0) - numAmt).toFixed(2);
+    }
+    saveSysLocal();
+    refreshMasterHeader();
+    await emitQueueTx("MASTER", kind, numAmt, note || "Master tx");
+    await pushSysCloud();
+    return true;
+  }
+
+  const uObj = sys.users[target];
+  if (!uObj) return false;
+
+  if (kind === "deposit") {
+    uObj.balance = +(Number(uObj.balance || 0) + numAmt).toFixed(2);
+    uObj.credit = +(Number(uObj.credit || 0) + numAmt).toFixed(2);
+    sys.master.cash = +(Number(sys.master.cash || 0) - numAmt).toFixed(2);
+  } else if (kind === "withdraw") {
+    if (Number(uObj.balance || 0) < numAmt) {
+      alert(`Insufficient balance in ${target}. Current balance: ${Number(uObj.balance || 0).toLocaleString()}`);
+      return false;
+    }
+    uObj.balance = +(Number(uObj.balance || 0) - numAmt).toFixed(2);
+    sys.master.cash = +(Number(sys.master.cash || 0) + numAmt).toFixed(2);
+  }
+
+  if (!Array.isArray(uObj.ledger)) uObj.ledger = [];
+  uObj.ledger.unshift({
+    time: new Date().toLocaleTimeString(),
+    type: kind.toUpperCase(),
+    amt: numAmt,
+    balAfter: uObj.balance,
+    note
+  });
+
+  saveSysLocal();
+  refreshUserHeader();
+  refreshMasterHeader();
+  await emitQueueTx(target, kind, numAmt, note || "Balance tx");
+  await pushUserCloud(target);
+  return true;
+}
+
+/* LOGIN, RESET PASSWORD & LOGOUT */
+function toggleResetPanel() {
+  document.getElementById("resetPanel").classList.toggle("open");
+  const msg = document.getElementById("lMsg");
+  msg.className = "l-msg";
+  msg.textContent = "";
+}
+
+async function resetMasterPasswordNow() {
+  const rec = document.getElementById("recKeyInp").value.trim();
+  const np = document.getElementById("newMasterPassInp").value.trim();
+  const msg = document.getElementById("lMsg");
+
+  if (rec !== RECOVERY_KEY) {
+    msg.className = "l-msg";
+    msg.textContent = "Recovery key ghalat hai (default: NB786).";
+    return;
+  }
+  if (!np || np.length < 3) {
+    msg.className = "l-msg";
+    msg.textContent = "Kam az kam 3 characters ka naya password likhein.";
+    return;
+  }
+
+  sys.master.pass = np;
+  saveSysLocal();
+  await pushSysCloud();
+  document.getElementById("pInput").value = np;
+  document.getElementById("resetPanel").classList.remove("open");
+  msg.className = "l-msg ok";
+  msg.textContent = "Master password reset ho gaya! Ab Login dabayein.";
+}
+
+function doLogin() {
+  const u = document.getElementById("uInput").value.trim();
+  const p = document.getElementById("pInput").value.trim();
+  const msg = document.getElementById("lMsg");
+  msg.className = "l-msg";
+
+  if (!u || !p) {
+    msg.textContent = "Username aur password likhein.";
+    return;
+  }
+
+  const activeMasterPass = sys.master.pass || DEFAULT_MASTER_PASS;
+  if (u === MASTER_KEY && p === activeMasterPass) {
+    msg.textContent = "";
+    sessionUser = "MASTER";
+    localStorage.setItem(DB_ROOT + "_sess", "MASTER");
+    showMasterApp();
+    return;
+  }
+
+  const found = sys.users[u];
+  if (!found || String(found.pass) !== p) {
+    msg.textContent = "Galat Username ya Password hai.";
+    return;
+  }
+  if (found.active === false) {
+    msg.textContent = "Yeh ID InActive hai — Master se rabta karein.";
+    return;
+  }
+
+  msg.textContent = "";
+  sessionUser = u;
+  localStorage.setItem(DB_ROOT + "_sess", u);
+  showUserApp();
+}
+
+function doLogout() {
+  clearInterval(clockLoopId);
+  closeDrawer();
+  sessionUser = null;
+  localStorage.removeItem(DB_ROOT + "_sess");
+  document.getElementById("masterApp").style.display = "none";
+  document.getElementById("userApp").style.display = "none";
+  document.getElementById("loginView").style.display = "flex";
+}
+
+/* MASTER PANEL */
+function showMasterApp() {
+  clearInterval(clockLoopId);
+  document.getElementById("loginView").style.display = "none";
+  document.getElementById("userApp").style.display = "none";
+  document.getElementById("masterApp").style.display = "block";
+  refreshMasterHeader();
+  renderMasterPanel();
+}
+
+function refreshMasterHeader() {
+  const mBal = Number(sys.master.balance || 0);
+  const mExp = Number(sys.master.exp || 0);
+  const mSeed = Number(sys.master.oddsNumberSeed || 108);
+  const bEl = document.getElementById("mTopBal");
+  const eEl = document.getElementById("mTopExp");
+  const sEl = document.getElementById("mTopSeed");
+  if (bEl) bEl.textContent = mBal.toLocaleString();
+  if (eEl) eEl.textContent = mExp.toLocaleString();
+  if (sEl) sEl.textContent = mSeed;
+}
+
+async function generateOddsFromMasterNumber() {
+  const numVal = Number(document.getElementById("mOddsNumInp")?.value || sys.master.oddsNumberSeed || 108);
+  const spreadVal = Number(document.getElementById("mOddsSpreadInp")?.value || sys.master.oddsSpread || 0.04);
+  sys.master.oddsNumberSeed = numVal;
+  sys.master.oddsSpread = spreadVal;
+  saveSysLocal();
+  refreshMasterHeader();
+  renderMasterPanel();
+  await pushSysCloud();
+  alert(`Number #${numVal} ke hisab se BACK/LAY odds generate ho kar live sync ho gaye!`);
+}
+
+function renderMasterPanel() {
+  const allKeys = Object.keys(sys.users);
+  const keys = allKeys.filter(k =>
+    !masterSearchQuery || k.toLowerCase().includes(masterSearchQuery.toLowerCase())
+  );
+
+  let downlineBal = 0;
+  let downlinePnl = 0;
+  allKeys.forEach(k => {
+    downlineBal += Number(sys.users[k].balance || 0);
+    downlinePnl += Number(sys.users[k].pnl || 0);
+  });
+
+  const creditRec = Number(sys.master.creditReceived || 0);
+  const creditRem = Math.max(0, creditRec - downlineBal);
+  const cashVal = Number(sys.master.cash || 0);
+  const seedNum = Number(sys.master.oddsNumberSeed || 108);
+  const spreadNum = Number(sys.master.oddsSpread || 0.04);
+
+  const previewRows = Array.from({ length: 4 }, (_, idx) => {
+    const od = computeStepShuffledBackLay(seedNum, 1, 1, idx, 4, spreadNum);
+    return `
+      <tr>
+        <td>Hand ${idx + 1} ${od.isFav ? "(Fav)" : ""}</td>
+        <td style="background:#cce7fb;font-weight:900;">${od.back} (${od.size})</td>
+        <td style="background:#f9d8e0;font-weight:900;">${od.lay} (${od.size})</td>
+      </tr>
+    `;
+  }).join("");
+
+  const area = document.getElementById("masterContentArea");
+  area.innerHTML = `
+    <div class="m-card-box">
+      <div style="font-size:15px;font-weight:900;color:#0f2c4c;margin-bottom:6px;">
+        🎲 Master Odds Generator (Number Ke Hisab Se BACK / LAY)
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;">
+        <input id="mOddsNumInp" style="height:40px;padding:0 10px;border-radius:6px;color:#0f172a;background:#fff;border:1px solid #94a3b8;" type="number" value="${seedNum}" placeholder="Number Seed (e.g. 108)" />
+        <input id="mOddsSpreadInp" style="height:40px;padding:0 10px;border-radius:6px;color:#0f172a;background:#fff;border:1px solid #94a3b8;" type="number" step="0.01" value="${spreadNum}" placeholder="Lay Spread (0.04)" />
+        <button type="button" class="m-btn-green" style="height:40px;" onclick="generateOddsFromMasterNumber()">Generate &amp; Sync</button>
+      </div>
+      <table class="gen-preview-table">
+        <thead>
+          <tr><th>Slot</th><th>BACK</th><th>LAY</th></tr>
+        </thead>
+        <tbody>${previewRows}</tbody>
+      </table>
+    </div>
+
+    <div class="m-card-box">
+      <div style="font-size:15px;font-weight:800;">▽ Report Type</div>
+      <div class="rep-grid">
+        ${["Book Detail", "Book Detail 2", "Daily PL", "Daily Report", "Final Sheet", "Accounts", "Commission Report"].map(t => `
+          <button type="button" class="rep-btn ${masterReportTab === t ? "active" : ""}" onclick="masterReportTab='${t}';renderMasterPanel()">${t}</button>
+        `).join("")}
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <input style="width:100%;height:38px;padding:0 10px;border-radius:6px;color:#0f172a;background:#fff;border:1px solid #94a3b8;" type="text" placeholder="Search Username..." value="${masterSearchQuery}" oninput="masterSearchQuery=this.value;renderMasterPanel()" />
+      </div>
+    </div>
+
+    <div class="m-card-box">
+      <div style="font-size:16px;font-weight:800;margin-bottom:8px;">Nazaqat@1 - Clients List (${masterReportTab})</div>
+      <table class="m-stats-tbl">
+        <thead>
+          <tr><th>Credit Received</th><th>Credit Remaining</th><th>Cash</th><th>P/L Downline</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="amt-win">${creditRec.toLocaleString()}</td>
+            <td class="amt-win">${creditRem.toLocaleString()}</td>
+            <td class="${cashVal < 0 ? "amt-loss" : "amt-win"}">${cashVal.toLocaleString()}</td>
+            <td class="${downlinePnl < 0 ? "amt-loss" : "amt-win"}">${downlinePnl.toLocaleString()}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="m-actions-row">
+        <button type="button" class="m-btn-green" onclick="openMasterFundModal()">+ Deposit / Withdraw (Master)</button>
+        <button type="button" class="m-btn-green" onclick="openNewUserModal()">New User</button>
+        <button type="button" class="m-btn-green" onclick="openLedgerModal('MASTER')">☰ Account Ledger</button>
+        <button type="button" class="m-btn-green" onclick="openSettlementStatementModal()">Settlement Statement</button>
+      </div>
+
+      <div class="m-legend">
+        <span class="leg-pill" style="background:#f59e0b;">C</span> <span>Cash / Credit</span>
+        <span class="leg-pill" style="background:#109e67;">✎</span> <span>Edit</span>
+        <span class="leg-pill" style="background:#5bc0de;">L</span> <span>Ledger</span>
+        <span class="leg-pill" style="background:#16a34a;">A</span> <span>Active</span>
+        <span class="leg-pill" style="background:#fff;color:#ef4444;border:1px solid #ef4444;">D</span> <span>InActive</span>
+      </div>
+
+      <div style="background:#109e67;color:#fff;padding:8px 10px;border-radius:4px;font-weight:800;display:flex;justify-content:space-between;">
+        <span>Total</span>
+        <span>${downlineBal.toLocaleString()} &nbsp;&nbsp; ${allKeys.length}</span>
+      </div>
+    </div>
+
+    ${keys.map(uk => {
+      const info = sys.users[uk];
+      const isAct = info.active !== false;
+      const bal = Number(info.balance || 0);
+      const pnl = Number(info.pnl || 0);
+      const cred = Number(info.credit || 0);
+      return `
+        <div class="m-user-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e7eb;padding-bottom:6px;">
+            <div>
+              <div style="font-size:15px;font-weight:900;">${uk}</div>
+              <div style="font-size:12px;font-weight:800;color:${isAct ? "#16a34a" : "#dc2626"};">${isAct ? "Active" : "InActive"}</div>
+            </div>
+            <div class="m-act-btns" style="margin:0;">
+              <button type="button" class="act-c" onclick="openCashModal('${uk}')">C</button>
+              <button type="button" class="act-e" onclick="openEditUserModal('${uk}')">✎</button>
+              <button type="button" class="act-l" onclick="openLedgerModal('${uk}')">L</button>
+              <button type="button" class="${isAct ? "act-a" : "act-d"}" onclick="toggleUserActive('${uk}')">${isAct ? "A" : "D"}</button>
+            </div>
+          </div>
+          <ul class="m-meta-list">
+            <li>Type Bettor</li>
+            <li>Credit ${cred.toLocaleString()}</li>
+            <li>Balance <span class="${bal < 0 ? "amt-loss" : "amt-win"}">${bal.toLocaleString()}</span></li>
+            <li>Client (P/L) <span class="${pnl < 0 ? "amt-loss" : "amt-win"}">${pnl.toLocaleString()}</span></li>
+            <li>Password: <strong>${info.pass}</strong></li>
+          </ul>
+        </div>
+      `;
+    }).join("")}
+  `;
+}
+
+function openActionModal(html) {
+  document.getElementById("actionModalBox").innerHTML = html;
+  document.getElementById("actionModal").classList.add("open");
+}
+function closeActionModal() {
+  document.getElementById("actionModal").classList.remove("open");
+}
+
+function openMasterFundModal() {
+  openActionModal(`
+    <h3 style="margin-bottom:8px;color:#109e67;">Master Deposit / Withdraw</h3>
+    <div style="font-size:12px;margin-bottom:8px;">Current Balance: <strong>${Number(sys.master.balance || 0).toLocaleString()}</strong></div>
+    <input id="mFundAmt" style="width:100%;height:40px;padding:0 10px;border-radius:6px;margin-bottom:10px;" type="number" placeholder="Enter Amount" />
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="m-btn-green" onclick="doMasterFund('deposit')">+ Deposit</button>
+      <button type="button" class="btn-close-slip" onclick="doMasterFund('withdraw')">- Withdraw</button>
+      <button type="button" class="btn-close-slip" style="background:#64748b;" onclick="closeActionModal()">Cancel</button>
+    </div>
+  `);
+}
+
+async function doMasterFund(kind) {
+  const amt = Number(document.getElementById("mFundAmt").value);
+  const ok = await applyBalanceTransaction("MASTER", kind, amt, "Master fund");
+  if (ok) { closeActionModal(); renderMasterPanel(); }
+}
+
+function openNewUserModal() {
+  openActionModal(`
+    <h3 style="margin-bottom:10px;color:#109e67;">Create New Bettor User</h3>
+    <input id="nuName" style="width:100%;height:40px;padding:0 10px;border-radius:6px;margin-bottom:10px;" type="text" placeholder="Username (e.g. Salman@1)" />
+    <input id="nuPass" style="width:100%;height:40px;padding:0 10px;border-radius:6px;margin-bottom:10px;" type="text" placeholder="Password" />
+    <input id="nuBal" style="width:100%;height:40px;padding:0 10px;border-radius:6px;margin-bottom:12px;" type="number" placeholder="Opening Balance" />
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="m-btn-green" onclick="saveNewUser()">Create</button>
+      <button type="button" class="btn-close-slip" style="background:#64748b;" onclick="closeActionModal()">Cancel</button>
+    </div>
+  `);
+}
+
+async function saveNewUser() {
+  const uname = document.getElementById("nuName").value.trim();
+  const pass = document.getElementById("nuPass").value.trim();
+  const bal = Number(document.getElementById("nuBal").value) || 0;
+  if (!uname || !pass) return;
+  sys.users[uname] = {
+    pass, active: true, credit: bal, balance: bal, pnl: 0, share: 0, liable: 0,
+    ledger: [{ time: new Date().toLocaleTimeString(), type: "OPENING", amt: bal, balAfter: bal }],
+    settlements: []
+  };
+  saveSysLocal();
+  closeActionModal();
+  renderMasterPanel();
+  await pushSysCloud();
+}
+
+function openCashModal(uname) {
+  const curBal = Number(sys.users[uname]?.balance || 0);
+  openActionModal(`
+    <h3 style="margin-bottom:6px;">Deposit / Withdraw — ${uname}</h3>
+    <div style="font-size:13px;margin-bottom:10px;">Balance: <strong class="${curBal < 0 ? "amt-loss" : "amt-win"}">${curBal.toLocaleString()}</strong></div>
+    <input id="cAmtInput" style="width:100%;height:40px;padding:0 10px;border-radius:6px;margin-bottom:10px;" type="number" placeholder="Enter Amount" />
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="m-btn-green" onclick="doCashTx('${uname}','deposit')">+ Deposit</button>
+      <button type="button" class="btn-close-slip" onclick="doCashTx('${uname}','withdraw')">- Withdraw</button>
+      <button type="button" class="btn-close-slip" style="background:#64748b;" onclick="closeActionModal()">Close</button>
+    </div>
+  `);
+}
+
+async function doCashTx(uname, kind) {
+  const amt = Number(document.getElementById("cAmtInput").value);
+  const ok = await applyBalanceTransaction(uname, kind, amt, "Master C");
+  if (ok) { closeActionModal(); renderMasterPanel(); }
+}
+
+function openEditUserModal(uname) {
+  const uObj = sys.users[uname];
+  if (!uObj) return;
+  openActionModal(`
+    <h3 style="margin-bottom:10px;">Edit — ${uname}</h3>
+    <input id="edPassInp" style="width:100%;height:40px;padding:0 10px;border-radius:6px;margin-bottom:10px;" type="text" value="${uObj.pass}" placeholder="Password" />
+    <input id="edBalInp" style="width:100%;height:40px;padding:0 10px;border-radius:6px;margin-bottom:12px;" type="number" value="${Number(uObj.balance || 0)}" placeholder="Balance" />
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="m-btn-green" onclick="saveEditUser('${uname}')">Save</button>
+      <button type="button" class="btn-close-slip" style="background:#64748b;" onclick="closeActionModal()">Cancel</button>
+    </div>
+  `);
+}
+
+async function saveEditUser(uname) {
+  const np = document.getElementById("edPassInp").value.trim();
+  const nb = Number(document.getElementById("edBalInp").value);
+  if (!np || !sys.users[uname]) return;
+  sys.users[uname].pass = np;
+  if (!isNaN(nb)) sys.users[uname].balance = nb;
+  saveSysLocal();
+  closeActionModal();
+  renderMasterPanel();
+  await pushUserCloud(uname);
+}
+
+async function toggleUserActive(uname) {
+  if (!sys.users[uname]) return;
+  sys.users[uname].active = !(sys.users[uname].active !== false);
+  saveSysLocal();
+  renderMasterPanel();
+  await pushUserCloud(uname);
+}
+
+function openLedgerModal(target) {
+  const entries = target === "MASTER"
+    ? Object.keys(sys.users).flatMap(u => (sys.users[u].ledger || []).map(x => ({ ...x, user: u })))
+    : (sys.users[target]?.ledger || []).map(x => ({ ...x, user: target }));
+
+  openActionModal(`
+    <h3 style="margin-bottom:10px;">Ledger — ${target}</h3>
+    <div style="font-size:13px;max-height:320px;overflow-y:auto;">
+      ${entries.length === 0 ? "<div>No ledger records yet.</div>" : entries.map(e => `
+        <div style="padding:7px 0;border-bottom:1px solid #e5e7eb;">
+          <strong>${e.user}</strong> • <span class="${e.type === "WITHDRAW" ? "amt-loss" : "amt-win"}">${e.type}</span>: ${Number(e.amt).toLocaleString()}
+          <div style="font-size:11px;color:#64748b;">${e.time} • Bal: ${Number(e.balAfter).toLocaleString()}</div>
+        </div>
+      `).join("")}
+    </div>
+    <button type="button" class="btn-submit-slip" style="width:100%;margin-top:12px;" onclick="closeActionModal()">Close</button>
+  `);
+}
+
+function openSettlementStatementModal() {
+  const list = (sessionUser && sessionUser !== "MASTER" && sys.users[sessionUser])
+    ? (sys.users[sessionUser].settlements || [])
+    : (sys.settlements || []);
+
+  openActionModal(`
+    <h3 style="margin-bottom:10px;color:#0f2c4c;">Settlement Statement (All Rounds)</h3>
+    <div style="font-size:12px;max-height:360px;overflow-y:auto;">
+      ${list.length === 0 ? "<div style='padding:10px;color:#64748b;'>Abhi tak koi settled round record nahi hai.</div>" : list.map(s => {
+        const net = Number(s.netPl || 0);
+        const netCls = net >= 0 ? "amt-win" : "amt-loss";
+        const netText = (net >= 0 ? "+" : "") + net.toLocaleString();
+        return `
+          <div style="padding:8px;border-bottom:1px solid #e5e7eb;background:#f8fafc;border-radius:6px;margin-bottom:6px;">
+            <div style="display:flex;justify-content:space-between;font-weight:900;">
+              <span>${s.gameTitle} • Round #${s.roundNo}</span>
+              <span class="${netCls}">${net >= 0 ? "Winner Amount" : "Loss Amount"}: ${netText}</span>
+            </div>
+            <div style="font-size:11px;color:#334155;margin-top:3px;">
+              User: <strong>${s.user}</strong> • Winner: <strong class="amt-win">${s.winnerName}</strong> • <span class="amt-label">Amount: ${Number(s.stake).toLocaleString()}</span>
+            </div>
+            <div style="font-size:10px;color:#64748b;margin-top:2px;">${s.time} • Bal After: ${Number(s.balAfter).toLocaleString()}</div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+    <button type="button" class="btn-submit-slip" style="width:100%;margin-top:12px;" onclick="closeActionModal()">Close</button>
+  `);
+}
+
+/* BETTOR DASHBOARD & EXCHANGE ROOMS */
+function showUserApp() {
+  document.getElementById("loginView").style.display = "none";
+  document.getElementById("masterApp").style.display = "none";
+  document.getElementById("userApp").style.display = "block";
+  document.getElementById("uNameBadge").textContent = sessionUser || "Guest";
+  refreshUserHeader();
+  goUserHome();
+}
+
+function refreshUserHeader() {
+  if (!sessionUser || sessionUser === "MASTER" || !sys.users[sessionUser]) return;
+  const u = sys.users[sessionUser];
+  const bal = Number(u.balance || 0);
+  const cred = Number(u.credit || 0);
+  const liab = Number(u.liable || 0);
+
+  const bEl = document.getElementById("uBalVal");
+  if (bEl) {
+    bEl.textContent = bal.toLocaleString();
+    bEl.className = bal < 0 ? "amt-loss" : "num-green";
+  }
+  const lEl = document.getElementById("uLiabVal");
+  if (lEl) lEl.textContent = liab.toLocaleString();
+  const cEl = document.getElementById("uCreditVal");
+  if (cEl) cEl.textContent = cred.toLocaleString();
+}
+
+function goUserHome() {
+  clearInterval(clockLoopId);
+  activeRoomId = null;
+  lastObservedClockKey = "";
+  renderUserHome();
+}
+
+function renderUserHome() {
+  const area = document.getElementById("userContentArea");
+  const uObj = (sessionUser && sessionUser !== "MASTER" && sys.users[sessionUser])
+    ? sys.users[sessionUser]
+    : { credit: 0, balance: 10000, liable: 0 };
+
+  const visibleCards = selectedGameCat === "Lobby"
+    ? LOBBY_CARDS_EXACT
+    : LOBBY_CARDS_EXACT.filter(c => c.cat === selectedGameCat);
+
+  area.innerHTML = `
+    <div class="dash-summary-strip">
+      <div>
+        <span class="sp">Credit: <strong>${Number(uObj.credit || 0).toLocaleString()}</strong></span>
+        <span class="sp">Balance: <strong>${Number(uObj.balance || 0).toLocaleString()}</strong></span>
+        <span class="sp">Liable: <strong>${Number(uObj.liable || 0).toLocaleString()}</strong></span>
+      </div>
+      <div style="margin-top:2px;">Active Bets: *</div>
+    </div>
+
+    <div class="promo-3col">
+      <div class="promo-box" style="background:linear-gradient(135deg,#831843,#be185d);" onclick="openRoom('teenpatti_exch')">
+        <span>STAR CASINO TEENPATTI</span>
+      </div>
+      <div class="promo-box" style="background:linear-gradient(135deg,#78350f,#b45309);" onclick="openRoom('holdem_exch')">
+        <span>WORLD CASINO TEENPATTI</span>
+      </div>
+      <div class="promo-box" style="background:linear-gradient(135deg,#1e3a8a,#1d4ed8);" onclick="openRoom('omaha_exch')">
+        <span>WORLD CASINO POKER</span>
+      </div>
+    </div>
+
+    <div class="race-bar-title">🏇 Horse Race</div>
+    <div class="race-slot-strip">
+      <button type="button" class="race-arrow-btn" onclick="openRoom('race_dunstall')">‹</button>
+      <div class="race-slot-cell" onclick="openRoom('race_dunstall')">
+        <div class="race-time">5:32 PM</div>
+        <div class="race-venue">Pontefract (GB)</div>
+      </div>
+      <div class="race-slot-cell" onclick="openRoom('race_dunstall')">
+        <div class="race-time">5:39 PM</div>
+        <div class="race-venue">Perth (GB)</div>
+      </div>
+      <div class="race-slot-cell" onclick="openRoom('race_dunstall')">
+        <div class="race-time">5:50 PM</div>
+        <div class="race-venue">Newmarket (GB)</div>
+      </div>
+      <button type="button" class="race-arrow-btn" onclick="openRoom('race_dunstall')">›</button>
+    </div>
+
+    <div class="race-bar-title">🐕 Grey Hound</div>
+    <div class="race-slot-strip">
+      <button type="button" class="race-arrow-btn" onclick="openRoom('race_gunnedah')">‹</button>
+      <div class="race-slot-cell" onclick="openRoom('race_gunnedah')">
+        <div class="race-time">5:35 PM</div>
+        <div class="race-venue">Gunnedah (AU)</div>
+      </div>
+      <div class="race-slot-cell" onclick="openRoom('race_gunnedah')">
+        <div class="race-time">5:36 PM</div>
+        <div class="race-venue">Nottingham (GB)</div>
+      </div>
+      <div class="race-slot-cell" onclick="openRoom('race_gunnedah')">
+        <div class="race-time">5:38 PM</div>
+        <div class="race-venue">Sandown Park (AU)</div>
+      </div>
+      <button type="button" class="race-arrow-btn" onclick="openRoom('race_gunnedah')">›</button>
+    </div>
+
+    <div class="sport-tiles-4">
+      <div class="sport-tile-box ${selectedSportFilter === "Inplay" ? "active-sport" : ""}" onclick="selectedSportFilter='Inplay';renderUserHome()">
+        <div class="sport-tile-cnt">3</div>
+        <div class="sport-tile-ico">⏱</div>
+        <div class="sport-tile-lbl">Inplay</div>
+      </div>
+      <div class="sport-tile-box ${selectedSportFilter === "Cricket" ? "active-sport" : ""}" onclick="selectedSportFilter='Cricket';renderUserHome()">
+        <div class="sport-tile-cnt">5</div>
+        <div class="sport-tile-ico">🏏</div>
+        <div class="sport-tile-lbl">Cricket</div>
+      </div>
+      <div class="sport-tile-box ${selectedSportFilter === "Tennis" ? "active-sport" : ""}" onclick="selectedSportFilter='Tennis';renderUserHome()">
+        <div class="sport-tile-cnt">0</div>
+        <div class="sport-tile-ico">🎾</div>
+        <div class="sport-tile-lbl">Tennis</div>
+      </div>
+      <div class="sport-tile-box ${selectedSportFilter === "Soccer" ? "active-sport" : ""}" onclick="selectedSportFilter='Soccer';renderUserHome()">
+        <div class="sport-tile-cnt">44</div>
+        <div class="sport-tile-ico">⚽</div>
+        <div class="sport-tile-lbl">Soccer</div>
+      </div>
+    </div>
+
+    <div class="match-list-card">
+      <div class="match-list-hdr">
+        <span>🏏 ${selectedSportFilter}</span>
+        <span>Matched</span>
+      </div>
+      ${CRICKET_MATCHES.map((m, idx) => `
+        <div class="match-row-item" onclick="openRoom('${m.id}')">
+          <div class="match-inplay-tag">
+            <span>InPlay</span>
+            <span style="margin-top:3px;">${idx === 0 ? "258/7" : (idx === 1 ? "13:00" : "16:30")}</span>
+          </div>
+          <div class="match-row-body">
+            <div class="match-teams-txt">${m.teams[0]} V<br/>${m.teams[1]}</div>
+            <div class="match-badges-col">
+              <div>
+                <span>📺</span>
+                <span class="m-mini-pill">BM</span>
+                <span class="m-mini-pill">F</span>
+                <span style="color:#64748b;font-weight:900;margin-left:3px;">ⓘ</span>
+              </div>
+              <div class="match-vol-num">${m.vol}</div>
+            </div>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="lobby-shell">
+      <div class="top-cat-bar">
+        ${LOBBY_TABS_EXACT.map(tab => `
+          <button
+            type="button"
+            class="cat-pill-tab ${selectedGameCat === tab ? "active" : ""}"
+            onclick="selectedGameCat='${tab.replace(/'/g, "\\'")}';renderUserHome()"
+          >${tab}</button>
+        `).join("")}
+      </div>
+
+      <div class="games-grid-2">
+        ${visibleCards.map(g => `
+          <div class="game-tile-card" onclick="openRoom('${g.id}')">
+            <div class="game-tile-art" style="background:${g.bg};">
+              <div style="font-size:16px;font-weight:900;letter-spacing:0.3px;line-height:1.15;">${g.art}</div>
+              <div style="font-size:10px;font-weight:800;background:rgba(0,0,0,0.45);padding:2px 7px;border-radius:4px;margin-top:5px;">${g.sub}</div>
+            </div>
+            <div class="game-tile-label">${g.name}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+/* PRESERVE STAKES WHEN STEP CHANGES WITHIN SAME ROUND */
+function buildRunnersForStep(roomId, cycleIndex, stepIndex, existingStakes = {}) {
+  const seed = Number(sys.master.oddsNumberSeed || 108);
+  const spread = Number(sys.master.oddsSpread || 0.04);
+
+  const makeItem = (id, name, idx, totalCount, extra = {}) => {
+    const prev = existingStakes[id] || { stakeBack: 0, stakeLay: 0 };
+    const od = computeStepShuffledBackLay(seed, cycleIndex, stepIndex, idx, totalCount, spread);
+    return {
+      id,
+      name,
+      back: od.back,
+      lay: od.lay,
+      size: od.size,
+      isFav: od.isFav,
+      stakeBack: prev.stakeBack,
+      stakeLay: prev.stakeLay,
+      ...extra
+    };
+  };
+
+  const raceObj = RACE_ROOMS[roomId];
+  if (raceObj) {
+    return raceObj.runners.map((r, idx) =>
+      makeItem(r.id, r.name, idx, raceObj.runners.length, { silk: r.silk, isSpecial: false })
+    );
+  }
+
+  const crk = CRICKET_MATCHES.find(m => m.id === roomId);
+  if (crk) {
+    return crk.teams.map((tName, idx) =>
+      makeItem("c_" + idx, tName, idx, crk.teams.length, {
+        silk: (crk.silks && crk.silks[idx]) || "#169c46",
+        isSpecial: tName.toLowerCase().includes("draw")
+      })
+    );
+  }
+
+  if (roomId.includes("hilo")) {
+    const arr = [];
+    for (let i = 1; i <= 11; i++) {
+      arr.push(makeItem("hl_" + i, i === 11 ? "Card 11" : `Card ${i} or further`, i - 1, 13, { isSpecial: false }));
+    }
+    arr.push(makeItem("hl_2run", "2 Card Run", 11, 13, { isSpecial: true }));
+    arr.push(makeItem("hl_3run", "3 Card Run", 12, 13, { isSpecial: true }));
+    return arr;
+  }
+
+  if (roomId.includes("blackjack")) {
+    const hands = ["Player 1", "Player 2", "Player 3", "Player 4"];
+    const list = hands.map((nm, idx) => makeItem("bj_" + idx, nm, idx, 5, { isSpecial: false }));
+    list.push(makeItem("bj_dealer", "Dealer wins or ties all", 4, 5, { isSpecial: true }));
+    return list;
+  }
+
+  if (roomId.includes("baccarat")) {
+    const hands = ["Hand 1", "Hand 2", "Hand 3", "Hand 4"];
+    const list = hands.map((nm, idx) => makeItem("bac_" + idx, nm, idx, 5, { isSpecial: false }));
+    list.push(makeItem("bac_tie", "Tie / Dealer", 4, 5, { isSpecial: true }));
+    return list;
+  }
+
+  const hands = ["Hand 1", "Hand 2", "Hand 3", "Hand 4"];
+  return hands.map((nm, idx) => makeItem("h_" + idx, nm, idx, 4, { isSpecial: false }));
+}
+
+function pickWeightedWinnerId(roomId, cycleIndex, runners) {
+  if (!runners || runners.length === 0) return "";
+  const cacheKey = `${roomId}_${cycleIndex}`;
+  if (settledRoundWinners[cacheKey]) {
+    return settledRoundWinners[cacheKey];
+  }
+
+  const anyBet = runners.some(r => (Number(r.stakeBack || 0) > 0) || (Number(r.stakeLay || 0) > 0));
+  if (!anyBet) {
+    return runners[cycleIndex % runners.length].id;
+  }
+
+  const winningIndices = [];
+  const losingIndices = [];
+
+  runners.forEach((rn, idx) => {
+    const netIfWins = computeRunnerOutcomeIfWinner(rn, runners, roomId);
+    if (netIfWins > 0) winningIndices.push(idx);
+    else losingIndices.push(idx);
+  });
+
+  const hashVal = Math.abs(
+    Math.sin(cycleIndex * 12.9898 + [...roomId].reduce((a, b) => a + b.charCodeAt(0) * 78.233, 0)) * 43758.5453
+  );
+  const roll = hashVal - Math.floor(hashVal);
+
+  let chosenIdx = 0;
+  if (winningIndices.length > 0 && losingIndices.length > 0) {
+    if (roll < WIN_PROBABILITY) {
+      chosenIdx = winningIndices[cycleIndex % winningIndices.length];
+    } else {
+      chosenIdx = losingIndices[cycleIndex % losingIndices.length];
+    }
+  } else if (winningIndices.length > 0) {
+    chosenIdx = winningIndices[cycleIndex % winningIndices.length];
+  } else {
+    chosenIdx = losingIndices[cycleIndex % losingIndices.length] || 0;
+  }
+
+  const chosenId = runners[chosenIdx].id;
+  settledRoundWinners[cacheKey] = chosenId;
+  return chosenId;
+}
+
+function drawDeterministicCards(roomId, cycleIndex, count) {
+  const ranks = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+  const suits = ["♠","♥","♦","♣"];
+  return Array.from({ length: count }, (_, i) => {
+    const h = cycleIndex * 31 + i * 19 + [...roomId].reduce((a, b) => a + b.charCodeAt(0), 0);
+    const r = ranks[h % ranks.length];
+    const s = suits[(h + i) % suits.length];
+    return { num: i + 1, rank: r, suit: s, red: s === "♥" || s === "♦" };
+  });
+}
+
+function computeRunnerOutcomeIfWinner(targetRunner, runners, roomId = activeRoomId) {
+  const stB = Number(targetRunner.stakeBack || 0);
+  const stL = Number(targetRunner.stakeLay || 0);
+
+  if (isTargetedSingleLineGame(roomId)) {
+    let singleLineVal = 0;
+    if (stB > 0) singleLineVal += +(stB * (targetRunner.back - 1)).toFixed(0);
+    if (stL > 0) singleLineVal -= +(stL * (targetRunner.lay - 1)).toFixed(0);
+    return singleLineVal;
+  }
+
+  let netIfTargetWins = 0;
+  if (stB > 0) netIfTargetWins += +(stB * (targetRunner.back - 1)).toFixed(0);
+  if (stL > 0) netIfTargetWins -= +(stL * (targetRunner.lay - 1)).toFixed(0);
+
+  runners.forEach(other => {
+    if (other.id === targetRunner.id) return;
+    const oStB = Number(other.stakeBack || 0);
+    const oStL = Number(other.stakeLay || 0);
+    if (oStB > 0) netIfTargetWins -= oStB;
+    if (oStL > 0) netIfTargetWins += oStL;
+  });
+
+  return netIfTargetWins;
+}
+
+function settleRoundIntoStatement(roomId, cycleIndex, runners, winId) {
+  const winObj = runners.find(x => x.id === winId) || runners[0];
+  if (!sessionUser || sessionUser === "MASTER" || !sys.users[sessionUser]) return;
+  const u = sys.users[sessionUser];
+  const gObj = LOBBY_CARDS_EXACT.find(x => x.id === roomId);
+  const crk = CRICKET_MATCHES.find(x => x.id === roomId);
+  const raceObj = RACE_ROOMS[roomId];
+  const gameTitle = raceObj ? raceObj.title : (crk ? crk.title : (gObj ? gObj.name : roomId));
+
+  let totalStake = 0;
+  let creditBack = 0;
+  let netPl = 0;
+
+  runners.forEach(rn => {
+    const stB = Number(rn.stakeBack || 0);
+    const stL = Number(rn.stakeLay || 0);
+    totalStake += stB + stL;
+    const won = rn.id === winId;
+    if (stB > 0) {
+      if (won) {
+        const ret = +(stB * rn.back).toFixed(2);
+        creditBack += ret;
+        netPl += +(ret - stB).toFixed(2);
+      } else {
+        netPl -= stB;
+      }
+    }
+    if (stL > 0) {
+      if (!won) {
+        creditBack += +(stL + stL * (rn.lay - 1)).toFixed(2);
+        netPl += stL;
+      } else {
+        netPl -= +(stL * (rn.lay - 1)).toFixed(2);
+      }
+    }
+  });
+
+  if (totalStake > 0) {
+    if (creditBack > 0) u.balance = +(Number(u.balance || 0) + creditBack).toFixed(2);
+    u.pnl = +(Number(u.pnl || 0) + netPl).toFixed(2);
+    u.liable = 0;
+
+    const record = {
+      time: new Date().toLocaleTimeString(),
+      user: sessionUser,
+      gameTitle,
+      roundNo: cycleIndex,
+      winnerName: winObj ? winObj.name : "Winner",
+      stake: totalStake,
+      netPl,
+      balAfter: u.balance
+    };
+    if (!Array.isArray(u.settlements)) u.settlements = [];
+    u.settlements.unshift(record);
+    if (!Array.isArray(sys.settlements)) sys.settlements = [];
+    sys.settlements.unshift(record);
+
+    saveSysLocal();
+    refreshUserHeader();
+    pushUserCloud(sessionUser);
+  }
+}
+
+function collectCurrentStakesMap() {
+  const map = {};
+  roomRunners.forEach(r => {
+    map[r.id] = { stakeBack: Number(r.stakeBack || 0), stakeLay: Number(r.stakeLay || 0) };
+  });
+  return map;
+}
+
+function openRoom(roomId) {
+  if (sessionUser === "MASTER") {
+    document.getElementById("loginView").style.display = "none";
+    document.getElementById("masterApp").style.display = "none";
+    document.getElementById("userApp").style.display = "block";
+    document.getElementById("uNameBadge").textContent = "Master Preview";
+  }
+
+  clearInterval(clockLoopId);
+  activeRoomId = roomId;
+  lastObservedClockKey = "";
+  roomRunners = [];
+
+  const snap = getGlobalRoomSnapshot(roomId);
+  roomRunners = buildRunnersForStep(roomId, snap.cycleIndex, snap.stepIndex, {});
+  renderCurrentRoom(snap);
+
+  clockLoopId = setInterval(() => {
+    if (!activeRoomId) return;
+    const curSnap = getGlobalRoomSnapshot(activeRoomId);
+    const key = `${curSnap.cycleIndex}_${curSnap.stepIndex}_${curSnap.isFinalWinner ? "WIN" : "PLAY"}`;
+
+    if (key !== lastObservedClockKey) {
+      const prevKey = lastObservedClockKey;
+      lastObservedClockKey = key;
+
+      if (prevKey && prevKey.startsWith(curSnap.cycleIndex + "_") && curSnap.isFinalWinner) {
+        const winId = pickWeightedWinnerId(activeRoomId, curSnap.cycleIndex, roomRunners);
+        settleRoundIntoStatement(activeRoomId, curSnap.cycleIndex, roomRunners, winId);
+      }
+
+      if (!prevKey || !prevKey.startsWith(curSnap.cycleIndex + "_")) {
+        roomRunners = buildRunnersForStep(activeRoomId, curSnap.cycleIndex, curSnap.stepIndex, {});
+      } else {
+        roomRunners = buildRunnersForStep(activeRoomId, curSnap.cycleIndex, curSnap.stepIndex, collectCurrentStakesMap());
+      }
+      renderCurrentRoom(curSnap);
+    } else {
+      const tEl = document.getElementById("roomSecCountdown");
+      if (tEl) tEl.textContent = `${curSnap.secLeft}s`;
+    }
+  }, 500);
+}
+
+function renderRunnerRowsHtml(list, snap, winId, singleLineOnly, anyBetPlaced, raceObj) {
+  return list.map(rn => {
+    const isFinalWinRow = snap.isFinalWinner && rn.id === winId;
+    const isFinalLossRow = snap.isFinalWinner && rn.id !== winId;
+    const stB = Number(rn.stakeBack || 0);
+    const stL = Number(rn.stakeLay || 0);
+    const stakeTotal = stB + stL;
+    const netVal = computeRunnerOutcomeIfWinner(rn, roomRunners, activeRoomId);
+
+    let statusText = `<span style="color:#64748b;">0</span>`;
+    if (snap.isFinalWinner) {
+      if (isFinalWinRow) {
+        statusText = formatAmountAndOutcome(stakeTotal, Math.abs(netVal), { isWinner: true });
+      } else {
+        statusText = formatAmountAndOutcome(stakeTotal, netVal < 0 ? netVal : -Math.abs(netVal), { isFinalLossLine: true });
+      }
+    } else if (singleLineOnly) {
+      if (stakeTotal > 0) {
+        statusText = formatAmountAndOutcome(stakeTotal, netVal, { isWinner: false });
+      }
+    } else if (anyBetPlaced) {
+      statusText = formatAmountAndOutcome(stakeTotal, netVal, { isWinner: false });
+    }
+
+    const rowCls = isFinalWinRow ? "final-winner-line" : (isFinalLossRow ? "final-loser-line" : "");
+    const silkHtml = rn.silk ? `<span class="silk-sq" style="background:${rn.silk};"></span>` : "";
+    const favBadge = (!snap.isFinalWinner && rn.isFav) ? `<span class="fav-tag">FAV</span>` : "";
+
+    const rightCellsHtml = snap.isFinalWinner
+      ? `<div class="status-overlay-cell ${raceObj ? "status-closed-txt" : "status-ball-txt"}">${raceObj ? "CLOSED" : "BALL RUNNING"}</div>`
+      : `
+        <div class="bl-cell back-cell" onclick="openBetSlip('${rn.id}','BACK',${rn.back})">
+          <span class="bl-odds">${rn.back}</span>
+          <span class="bl-size">${rn.size}</span>
+        </div>
+        <div class="bl-cell lay-cell" onclick="openBetSlip('${rn.id}','LAY',${rn.lay})">
+          <span class="bl-odds">${rn.lay}</span>
+          <span class="bl-size">${rn.size}</span>
+        </div>
+      `;
+
+    return `
+      <div class="runner-row ${rowCls}">
+        <div class="runner-info">
+          <div class="runner-name-line">${silkHtml}<span>${rn.name}</span>${favBadge}</div>
+          <div class="runner-sub">${statusText}</div>
+        </div>
+        ${rightCellsHtml}
+      </div>
+    `;
+  }).join("");
+}
+
+function renderCurrentRoom(snap) {
+  const area = document.getElementById("userContentArea");
+  const gObj = LOBBY_CARDS_EXACT.find(x => x.id === activeRoomId);
+  const crk = CRICKET_MATCHES.find(x => x.id === activeRoomId);
+  const raceObj = RACE_ROOMS[activeRoomId];
+
+  const title = raceObj ? raceObj.title : (crk ? crk.title : (gObj ? gObj.name : activeRoomId));
+  const subMeta = raceObj
+    ? raceObj.subMeta
+    : `Round #${snap.cycleIndex} • Step ${snap.stepIndex}/${snap.stepsCount} • Winners: 1`;
+  const elapsedText = raceObj
+    ? raceObj.elapsed
+    : `Elapsed : 00:00:0${Math.max(1, snap.secLeft)}`;
+  const marketTitle = raceObj
+    ? raceObj.marketTitle
+    : (crk ? "MATCH ODDS (MaxBet: 5M)" : `${title.toUpperCase()} HANDS (MaxBet: 500K)`);
+
+  const cards = drawDeterministicCards(activeRoomId, snap.cycleIndex, 4);
+  const openCount = Math.min(4, snap.stepIndex);
+  const latestCard = cards[openCount - 1] || cards[0];
+  const winId = pickWeightedWinnerId(activeRoomId, snap.cycleIndex, roomRunners);
+  const anyBetPlaced = roomRunners.some(r => (r.stakeBack || 0) > 0 || (r.stakeLay || 0) > 0);
+  const singleLineOnly = isTargetedSingleLineGame(activeRoomId);
+
+  const mainHandsList = roomRunners.filter(r => !r.isSpecial);
+  const specialSideList = roomRunners.filter(r => r.isSpecial);
+
+  let topScreenHtml = "";
+  if (crk) {
+    let menuBody = "";
+    if (cricketSubMenu === "overs") {
+      menuBody = `<div><strong>Overs:</strong> ${crk.oversBowled} • ${crk.overTxt} • ${crk.rrTxt}</div>`;
+    } else if (cricketSubMenu === "wickets") {
+      menuBody = `<div><strong>Wicket History:</strong> ${crk.wicketsHistory}</div>`;
+    } else {
+      menuBody = `<div><strong>Balls Bowled:</strong> ${crk.ballsBowled} deliveries • Current Over Balls: ${crk.overTxt.replace("This Over : ", "")}</div>`;
+    }
+    topScreenHtml = `
+      <div class="score-strip-box">
+        <div class="score-line-top">
+          <span>${crk.scoreTxt}</span>
+          <span class="single-tag-txt">SINGLE 🔇</span>
+        </div>
+        <div class="crk-menu-tabs">
+          <button type="button" class="crk-menu-btn ${cricketSubMenu === "overs" ? "active" : ""}" onclick="cricketSubMenu='overs';renderCurrentRoom(getGlobalRoomSnapshot(activeRoomId))">Overs (${crk.oversBowled})</button>
+          <button type="button" class="crk-menu-btn ${cricketSubMenu === "wickets" ? "active" : ""}" onclick="cricketSubMenu='wickets';renderCurrentRoom(getGlobalRoomSnapshot(activeRoomId))">Wicket History</button>
+          <button type="button" class="crk-menu-btn ${cricketSubMenu === "balls" ? "active" : ""}" onclick="cricketSubMenu='balls';renderCurrentRoom(getGlobalRoomSnapshot(activeRoomId))">Balls Bowled (${crk.ballsBowled})</button>
+        </div>
+        <div class="crk-detail-panel">${menuBody}</div>
+      </div>
+    `;
+  } else if (!raceObj) {
+    topScreenHtml = `
+      <div class="mini-card-table-screen">
+        <div class="mini-table-top">
+          <span>CARD TABLE • OPEN ${openCount}/4</span>
+          <span style="color:#4ade80;">NEXT IN <span id="roomSecCountdown">${snap.secLeft}s</span></span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="stacked-cards-track">
+            ${cards.map((c, idx) => {
+              const isOpen = idx < openCount;
+              if (!isOpen) {
+                return `<span class="stack-card-unit closed-back">?</span>`;
+              }
+              const isLatest = idx === openCount - 1;
+              return `
+                <span class="stack-card-unit ${c.red ? "red" : ""} ${isLatest ? "active-latest" : ""}">
+                  <span class="sc-top">${c.rank}${c.suit}</span>
+                  <span class="sc-mid">${c.suit}</span>
+                  <span class="sc-bot">#${c.num}</span>
+                </span>
+              `;
+            }).join("")}
+          </div>
+          <div class="card-drawn-banner">
+            <span>Card #${openCount} Nikla: <strong style="color:#fff;">${latestCard.rank}${latestCard.suit}</strong></span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  area.innerHTML = `
+    <div style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+      <button type="button" class="mini-nav-btn" style="background:var(--navy-top);" onclick="goUserHome()">← Back</button>
+      <span style="font-size:12px;font-weight:800;color:#1e293b;">
+        Round #${snap.cycleIndex} • <span id="roomSecCountdown">${snap.secLeft}s</span>
+      </span>
+    </div>
+
+    <div class="event-hero-card">
+      <div class="event-meta-top">
+        <span>🕒 ${subMeta}</span>
+        <span class="${snap.isFinalWinner ? "event-status-badge-closed" : "event-status-badge-inplay"}">
+          ${snap.isFinalWinner ? "CLOSED" : "INPLAY"}
+        </span>
+      </div>
+      <div class="event-main-title">${title}</div>
+      <div class="event-elapsed-txt">${elapsedText}</div>
+      <div class="keep-awake-row">
+        <span class="keep-awake-sq"></span>
+        <span>Keep Display On</span>
+      </div>
+      <div class="filter-pills-row">
+        <button type="button" class="flt-pill">ALL</button>
+        <button type="button" class="flt-pill">Bookmaker</button>
+        <button type="button" class="flt-pill">Others</button>
+      </div>
+    </div>
+
+    ${topScreenHtml}
+
+    <div class="mkt-block">
+      <div class="mkt-head-bar">
+        <div class="mkt-title-left">
+          <span>⚙</span>
+          <span>${marketTitle}</span>
+          <span style="opacity:0.85;">ⓘ</span>
+        </div>
+        <span>BACK</span>
+        <span>LAY</span>
+      </div>
+      ${renderRunnerRowsHtml(mainHandsList, snap, winId, singleLineOnly, anyBetPlaced, raceObj)}
+    </div>
+
+    ${specialSideList.length > 0 ? `
+      <div class="mkt-block">
+        <div class="mkt-head-bar">
+          <div class="mkt-title-left">
+            <span>🎯</span>
+            <span>DEALER / TIE / SPECIAL LINE</span>
+          </div>
+          <span>BACK</span>
+          <span>LAY</span>
+        </div>
+        ${renderRunnerRowsHtml(specialSideList, snap, winId, singleLineOnly, anyBetPlaced, raceObj)}
+      </div>
+    ` : ""}
+
+    <div class="tv-bottom-bar" onclick="openSettlementStatementModal()">Tv</div>
+  `;
+}
+
+/* BET SLIP MODAL */
+function openBetSlip(runnerId, side, odds) {
+  const snap = getGlobalRoomSnapshot(activeRoomId);
+  if (snap.isFinalWinner) {
+    alert("Round final ho chuka hai — aglay round ka intezar karein.");
+    return;
+  }
+  const rn = roomRunners.find(x => x.id === runnerId);
+  if (!rn) return;
+  slipContext = { runnerId, side, odds: Number(odds), amt: 500 };
+
+  document.getElementById("slipBar").style.background = side === "BACK" ? "#1ea1f2" : "#f47b96";
+  document.getElementById("slipRunnerName").textContent = `${rn.name} (${side})`;
+  document.getElementById("slipOddsInput").value = Number(odds).toFixed(2);
+  document.getElementById("slipAmtInput").value = 500;
+  updateSlipPreview();
+  document.getElementById("betSlipModal").classList.add("open");
+}
+
+function closeBetSlip() {
+  document.getElementById("betSlipModal").classList.remove("open");
+  slipContext = null;
+}
+
+function stepSlipOdds(delta) {
+  const inp = document.getElementById("slipOddsInput");
+  inp.value = Math.max(1.01, +(Number(inp.value || 1.5) + delta).toFixed(2)).toFixed(2);
+  updateSlipPreview();
+}
+
+function setSlipAmt(v) {
+  document.getElementById("slipAmtInput").value = v;
+  updateSlipPreview();
+}
+
+function addSlipAmt(v) {
+  const inp = document.getElementById("slipAmtInput");
+  inp.value = (Number(inp.value) || 0) + v;
+  updateSlipPreview();
+}
+
+function updateSlipPreview() {
+  if (!slipContext) return;
+  const o = Math.max(1.01, Number(document.getElementById("slipOddsInput").value) || slipContext.odds);
+  const a = Math.max(0, Number(document.getElementById("slipAmtInput").value) || 0);
+  if (slipContext.side === "BACK") {
+    const winProfit = +(a * (o - 1)).toFixed(0);
+    document.getElementById("slipPreviewText").innerHTML = `<span class="amt-win">Win +${winProfit.toLocaleString()}</span> / <span class="amt-loss">Risk -${a.toLocaleString()}</span>`;
+  } else {
+    const layLiab = +(a * (o - 1)).toFixed(0);
+    document.getElementById("slipPreviewText").innerHTML = `<span class="amt-win">Win +${a.toLocaleString()}</span> / <span class="amt-loss">Liab -${layLiab.toLocaleString()}</span>`;
+  }
+}
+
+function submitExchangeBet() {
+  if (!slipContext) return;
+  const snap = getGlobalRoomSnapshot(activeRoomId);
+  if (snap.isFinalWinner) return;
+
+  const o = Math.max(1.01, Number(document.getElementById("slipOddsInput").value) || slipContext.odds);
+  const a = Number(document.getElementById("slipAmtInput").value) || 0;
+  if (a <= 0) return;
+
+  const u = sys.users[sessionUser];
+  if (!u) {
+    alert("Bettor ID se login karein.");
+    return;
+  }
+  const needed = slipContext.side === "BACK" ? a : +(a * (o - 1)).toFixed(2);
+  if (Number(u.balance || 0) < needed) {
+    alert("Balance kam hai! Master se deposit karwayein.");
+    return;
+  }
+
+  u.balance = +(Number(u.balance) - needed).toFixed(2);
+  u.liable = +(Number(u.liable || 0) + (slipContext.side === "LAY" ? needed : 0)).toFixed(2);
+
+  const rn = roomRunners.find(x => x.id === slipContext.runnerId);
+  if (rn) {
+    rn.back = o;
+    rn.lay = +(o + 0.04).toFixed(2);
+    if (slipContext.side === "BACK") rn.stakeBack += a;
+    else rn.stakeLay += a;
+  }
+
+  saveSysLocal();
+  refreshUserHeader();
+  pushUserCloud(sessionUser);
+  closeBetSlip();
+  renderCurrentRoom(snap);
+}
+
+/* INIT */
+window.addEventListener("load", () => {
+  const savedLocal = localStorage.getItem(DB_ROOT + "_data");
+  if (savedLocal) {
+    try {
+      const parsed = JSON.parse(savedLocal);
+      if (parsed && parsed.users) {
+        sys = {
+          ...freshSystemState(),
+          ...parsed,
+          master: { ...freshSystemState().master, ...(parsed.master || {}) },
+          users: parsed.users
+        };
+      }
+    } catch (e) {}
+  }
+  saveSysLocal();
+  syncCloudNow();
+  setInterval(syncCloudNow, 1500);
+
+  const sess = localStorage.getItem(DB_ROOT + "_sess");
+  if (sess === "MASTER") {
+    sessionUser = "MASTER";
+    showMasterApp();
+  } else if (sess && sys.users[sess]) {
+    sessionUser = sess;
+    showUserApp();
+  }
+});
+</script>
+</body>
+</html>
