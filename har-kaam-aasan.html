@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ہر کام آسان | Admin + User + Worker</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0d2622;--muted:#4b6b64;--accent:#0d8a68;--gold:#c9a96e;--danger:#b42318;--wa:#25d366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Noto Nastaliq Urdu',Arial,sans-serif;min-height:100vh;color:var(--ink);background:radial-gradient(circle at 15% 15%,rgba(201,169,110,.22),transparent 42%),linear-gradient(155deg,#081918 0%,#0f302c 48%,#184740 100%);line-height:1.75;padding-bottom:48px}
+  header{position:sticky;top:0;z-index:60;background:rgba(8,25,24,.95);color:#fff;padding:12px 4%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--gold)}
+  .brand{font-size:19px;font-weight:700}.brand span{color:#ebd29c}
+  .nav-btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .wrap{max-width:1120px;margin:20px auto;padding:0 12px}
+  .panel{background:rgba(244,250,247,.97);border-radius:18px;padding:18px;margin-bottom:18px;box-shadow:0 14px 36px rgba(0,0,0,.22);border:1px solid rgba(201,169,110,.45)}
+  h2{font-size:20px;color:#0b2824;margin-bottom:10px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .row > *{flex:1;min-width:165px}
+  input,select,textarea,button{font-family:inherit;font-size:14px;border-radius:10px;border:1px solid #bfd3cc;padding:10px 12px}
+  textarea{min-height:70px;resize:vertical}
+  button{background:var(--accent);color:#fff;border:none;font-weight:700;cursor:pointer}
+  .btn-gold{background:var(--gold);color:#0b2321}.btn-danger{background:var(--danger);color:#fff}.btn-dark{background:#123430;color:#fff}.btn-wa{background:var(--wa);color:#062112}
+  .hidden{display:none!important}
+  .chip{padding:6px 12px;border-radius:999px;border:1px solid #8eb5a7;background:#eaf4f0;color:#0d2622;font-size:13px;font-weight:700;cursor:pointer}
+  .chip.active{background:#0d6952;color:#fff;border-color:#c9a96e}
+  .folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;margin-bottom:12px}
+  .folder{background:linear-gradient(160deg,#fff,#dceee7);border:1px solid #9ec4b6;border-top:5px solid var(--gold);border-radius:6px 14px 14px 14px;padding:10px 8px;text-align:center;cursor:pointer}
+  .folder.active{background:linear-gradient(155deg,#0d6952,#083d32);color:#fff}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .card{background:#fff;border:1px solid #d5e5de;border-radius:14px;padding:14px}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{border:1px solid #dce8e3;padding:8px;text-align:right;vertical-align:top}
+  th{background:#e4f2ec}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+  .p-pending{background:#fef3c7;color:#92400e}.p-approved{background:#d1fae5;color:#065f46}
+  .pay-box{background:#eaf5f0;border:1px solid #8eb5a7;border-radius:12px;padding:12px;margin-bottom:12px}
+  .msg{margin-top:10px;padding:10px 12px;border-radius:10px;background:#d1fae5;color:#065f46;font-weight:700;display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">🟢 ہر کام <span>آسان</span></div>
+  <div class="nav-btns">
+    <button class="chip active" id="tabUser" onclick="switchPortal('user')">یوزر / کسٹمر</button>
+    <button class="chip" id="tabWorker" onclick="switchPortal('worker')">مستری پورٹل</button>
+    <button class="btn-gold" id="tabAdmin" onclick="openAdminMenu()">Admin</button>
+    <button class="btn-danger hidden" id="logoutAllBtn" onclick="logoutSession()">لاگ آؤٹ</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ==================== ADMIN MENU ==================== -->
+  <section id="adminPortal" class="hidden">
+    <div class="panel" id="adminLoginBox">
+      <h2>🔐 ایڈمن مینیو لاگ ان</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px">ڈیفالٹ PIN: <b>1234</b></p>
+      <form class="row" onsubmit="loginAdmin(event)">
+        <input id="admPin" type="password" required placeholder="ایڈمن PIN">
+        <button type="submit">مینیو کھولیں</button>
+      </form>
+    </div>
+
+    <div id="adminMenuBody" class="hidden">
+      <div class="panel">
+        <h2>⚙️ میرا ایڈمن اکاؤنٹ و کمیشن سیٹنگ</h2>
+        <div class="row">
+          <input id="admOwner" required placeholder="نام">
+          <input id="admPhone" type="tel" required placeholder="03452246790">
+          <select id="admWallet">
+            <option value="ایزی پیسہ">ایزی پیسہ</option>
+            <option value="جاز کیش">جاز کیش</option>
+            <option value="مائیکرو فائنس">مائیکرو فائنس</option>
+            <option value="نیا پے">نیا پے</option>
+            <option value="سادہ پے">سادہ پے</option>
+          </select>
+          <input id="admFee" type="number" min="1" value="100" style="max-width:120px">
+          <button class="btn-gold" onclick="saveAdminCfg()">محفوظ کریں</button>
+        </div>
+        <div id="admCfgMsg" class="msg"></div>
+      </div>
+
+      <div class="panel">
+        <h2>➕ کسٹمر سروس / نیا کاریگر ایڈ کریں</h2>
+        <form class="row" onsubmit="adminAddWorker(event)">
+          <input id="awName" required placeholder="کاریگر / سروس نام">
+          <input id="awPhone" required placeholder="واٹس ایپ (923XXXXXXXXX)">
+          <select id="awCat"></select>
+          <input id="awAreas" required placeholder="علاقے (مثلاً نیو بس اسٹینڈ، سٹیشن روڈ)">
+          <input id="awRange" placeholder="رینج / معاوضہ (مثلاً 1500-3000)">
+          <button type="submit">+ ایڈ کریں</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>📥 مستری درخواستیں (منظوری)</h2>
+        <div class="table-wrap"><table><thead><tr><th>نام</th><th>فون</th><th>سروس</th><th>علاقے</th><th>رینج</th><th>عمل</th></tr></thead><tbody id="admPending"></tbody></table></div>
+      </div>
+
+      <div class="panel">
+        <h2>📋 کسٹمر بکنگز و 100 روپے تصدیق</h2>
+        <div class="table-wrap"><table><thead><tr><th>کسٹمر</th><th>فون</th><th>سروس / علاقہ</th><th>TID</th><th>اسٹیٹس</th><th>واٹس ایپ</th></tr></thead><tbody id="admBookings"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== USER / CUSTOMER PORTAL ==================== -->
+  <section id="userPortal">
+    <div class="panel" id="userAuthBox">
+      <h2>📱 یوزر لاگ ان (بغیر ای میل کے)</h2>
+      <form class="row" onsubmit="loginRole(event,'user')">
+        <input id="uName" required placeholder="آپ کا نام">
+        <input id="uPhone" type="tel" required pattern="03[0-9]{9}" placeholder="موبائل نمبر (03XXXXXXXXX)">
+        <button type="submit">یوزر لاگ ان</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>🗂️ سروس اور علاقہ چنیں</h2>
+      <div class="folders" id="uFolders"></div>
+      <div class="row" style="margin-bottom:10px">
+        <select id="uCityFilter" onchange="renderUserWorkers()">
+          <option value="">تمام علاقے (لاڑکانہ و آس پاس)</option>
+          <option>نیو بس اسٹینڈ</option>
+          <option>سٹیشن روڈ</option>
+          <option>سول لائن</option>
+          <option>رحمت پور</option>
+          <option>لاہوری محلہ</option>
+        </select>
+      </div>
+      <div class="cards" id="uWorkers"></div>
+    </div>
+
+    <div class="panel" id="bookingBox">
+      <h2>📝 مستری بلانے کا فارم (100 روپے کمیشن)</h2>
+      <div class="pay-box" id="uPayBox"></div>
+      <form class="row" onsubmit="submitBooking(event)" style="flex-direction:column">
+        <div class="row">
+          <input id="bName" required placeholder="آپ کا نام">
+          <input id="bPhone" type="tel" required placeholder="موبائل نمبر">
+        </div>
+        <div class="row">
+          <select id="bCat"></select>
+          <input id="bArea" required placeholder="علاقہ / مکمل پتہ">
+        </div>
+        <div class="row">
+          <select id="bWallet"><option>ایزی پیسہ</option><option>جاز کیش</option><option>مائیکرو فائنس</option></select>
+          <input id="bTid" required placeholder="100 روپے کا TID / رسید نمبر">
+        </div>
+        <textarea id="bNotes" placeholder="کام کی تفصیل"></textarea>
+        <button type="submit">بکنگ بھیجیں</button>
+      </form>
+      <div id="uMsg" class="msg"></div>
+      <div id="uMyBookings"></div>
+    </div>
+  </section>
+
+  <!-- ==================== WORKER / MISTRI PORTAL ==================== -->
+  <section id="workerPortal" class="hidden">
+    <div class="panel" id="workerAuthBox">
+      <h2>🧰 مستری پورٹل لاگ ان (الگ آئی ڈی / نمبر)</h2>
+      <form class="row" onsubmit="loginRole(event,'worker')">
+        <input id="mName" required placeholder="مستری کا نام">
+        <input id="mPhone" type="tel" required pattern="03[0-9]{9}" placeholder="موبائل نمبر (03XXXXXXXXX)">
+        <button type="submit">مستری لاگ ان</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📍 میرا پروفائل، علاقے، رینج اور معاوضہ</h2>
+      <form class="row" onsubmit="submitWorkerProfile(event)" style="flex-direction:column">
+        <div class="row">
+          <input id="wpName" required placeholder="پورا نام">
+          <input id="wpPhone" required placeholder="واٹس ایپ نمبر (923XXXXXXXXX)">
+        </div>
+        <div class="row">
+          <select id="wpCat"></select>
+          <input id="wpAreas" required placeholder="میرے انڈر علاقے (مثلاً نیو بس اسٹینڈ، سول لائن)">
+        </div>
+        <div class="row">
+          <input id="wpRange" required placeholder="کام کی رینج (مثلاً 5 کلومیٹر)">
+          <input id="wpPay" required placeholder="اندازاً معاوضہ (مثلاً 1000-2500 روپے)">
+        </div>
+        <button type="submit">پروفائل ایڈمن کو بھیجیں</button>
+      </form>
+      <div id="wMsg" class="msg"></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const CATS = ["بائیک مکینک","کار مکینک","الیکٹریشن","پلمبر","مستری / میسن","ٹھیکیدار","شٹرنگ والا","پینٹر","صفائی","اے سی ریپیئر","پلاٹ و بلڈرز","گھر کی سروس"];
+const K_CFG="hka_v4_cfg", K_W="hka_v4_w", K_B="hka_v4_b", K_ADM="hka_v4_adm", K_SES="hka_v4_ses";
+let activeCat="", adminUnlocked=false;
+
+function seed(){
+  if(!localStorage.getItem(K_CFG)) localStorage.setItem(K_CFG,JSON.stringify({owner:"نزاکت علی",phone:"03452246790",wallet:"ایزی پیسہ",fee:100,pin:"1234"}));
+  if(!localStorage.getItem(K_W)) localStorage.setItem(K_W,JSON.stringify([
+    {id:1,name:"علی احمد",phone:"923001112233",cat:"الیکٹریشن",areas:"نیو بس اسٹینڈ، سول لائن",range:"5 km",pay:"1200-2500",status:"approved"}
+  ]));
+  if(!localStorage.getItem(K_B)) localStorage.setItem(K_B,JSON.stringify([]));
+}
+const cfg=()=>JSON.parse(localStorage.getItem(K_CFG));
+const readW=()=>JSON.parse(localStorage.getItem(K_W)||"[]");
+const writeW=d=>localStorage.setItem(K_W,JSON.stringify(d));
+const readB=()=>JSON.parse(localStorage.getItem(K_B)||"[]");
+const writeB=d=>localStorage.setItem(K_B,JSON.stringify(d));
+
+function switchPortal(name){
+  userPortal.classList.toggle("hidden",name!=="user");
+  workerPortal.classList.toggle("hidden",name!=="worker");
+  adminPortal.classList.toggle("hidden",name!=="admin");
+  tabUser.classList.toggle("active",name==="user");
+  tabWorker.classList.toggle("active",name==="worker");
+  if(name==="admin") renderAdmin();
+}
+function openAdminMenu(){ switchPortal("admin"); }
+
+function loginAdmin(e){
+  e.preventDefault();
+  if(admPin.value.trim()!==cfg().pin) return alert("غلط PIN!");
+  adminUnlocked=true;
+  sessionStorage.setItem(K_ADM,"1");
+  renderAdmin();
+}
+function loginRole(e,role){
+  e.preventDefault();
+  const data = role==="user" ? {role,name:uName.value.trim(),phone:uPhone.value.trim()} : {role,name:mName.value.trim(),phone:mPhone.value.trim()};
+  localStorage.setItem(K_SES,JSON.stringify(data));
+  syncSessions();
+}
+function logoutSession(){
+  localStorage.removeItem(K_SES); sessionStorage.removeItem(K_ADM); adminUnlocked=false;
+  syncSessions(); switchPortal("user");
+}
+function syncSessions(){
+  const ses=JSON.parse(localStorage.getItem(K_SES)||"null");
+  logoutAllBtn.classList.toggle("hidden",!ses && !adminUnlocked);
+  if(ses?.role==="user"){userAuthBox.classList.add("hidden");bName.value=ses.name;bPhone.value=ses.phone;}else{userAuthBox.classList.remove("hidden");}
+  if(ses?.role==="worker"){workerAuthBox.classList.add("hidden");wpName.value=ses.name;wpPhone.value="92"+ses.phone.replace(/^0/,"");}else{workerAuthBox.classList.remove("hidden");}
+}
+
+function initSelects(){
+  const opts=CATS.map(c=>`<option value="${c}">${c}</option>`).join("");
+  awCat.innerHTML=opts; bCat.innerHTML=opts; wpCat.innerHTML=opts;
+  const c=cfg();
+  uPayBox.innerHTML=`<b>کمیشن فیس: Rs ${c.fee}</b> — نام: <b>${c.owner}</b> | <b>${c.wallet}</b>: <b>${c.phone}</b>`;
+}
+
+function saveAdminCfg(){
+  const cur=cfg();
+  localStorage.setItem(K_CFG,JSON.stringify({...cur,owner:admOwner.value.trim(),phone:admPhone.value.trim(),wallet:admWallet.value,fee:Number(admFee.value)||100}));
+  initSelects();
+  admCfgMsg.textContent="✅ اکاؤنٹ اور کمیشن سیٹنگ محفوظ ہو گئی۔"; admCfgMsg.style.display="block";
+}
+
+function renderFolders(){
+  uFolders.innerHTML=CATS.map(c=>`<div class="folder ${activeCat===c?'active':''}" onclick="pickCat('${c}')"><b>${c}</b></div>`).join("");
+}
+function pickCat(c){activeCat=activeCat===c?"":c;bCat.value=activeCat||CATS[0];renderFolders();renderUserWorkers();}
+
+function renderUserWorkers(){
+  const city=uCityFilter.value;
+  const list=readW().filter(w=>w.status==="approved"&&(!activeCat||w.cat===activeCat)&&(!city||w.areas.includes(city)));
+  uWorkers.innerHTML=list.length?list.map(w=>`
+    <div class="card"><b>${w.name}</b> — <small>${w.cat}</small><div>📍 ${w.areas}</div><div>📏 رینج: ${w.range} | 💰 ${w.pay}</div><button style="margin-top:8px;width:100%" onclick="selectForBook('${w.cat}','${w.areas.split('،')[0].trim()}')">بک کریں</button></div>
+  `).join(""):`<p>اس فلٹر میں ابھی کاریگر نہیں۔</p>`;
+}
+function selectForBook(cat,area){bCat.value=cat;bArea.value=area;bookingBox.scrollIntoView({behavior:"smooth"});}
+
+function submitBooking(e){
+  e.preventDefault();
+  const b=readB();
+  b.unshift({id:Date.now(),customer:bName.value.trim(),phone:bPhone.value.trim(),cat:bCat.value,area:bArea.value.trim(),wallet:bWallet.value,tid:bTid.value.trim(),notes:bNotes.value.trim(),paid:false,stars:0});
+  writeB(b); bTid.value=""; bNotes.value="";
+  uMsg.textContent="✅ بکنگ اور TID ایڈمن کو بھیج دی گئی۔"; uMsg.style.display="block";
+  renderUserBookings();
+}
+function renderUserBookings(){
+  const ses=JSON.parse(localStorage.getItem(K_SES)||"null");
+  const mine=readB().filter(b=>!ses||b.phone===ses.phone).slice(0,5);
+  uMyBookings.innerHTML=mine.map(b=>`
+    <div class="card" style="margin-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div><b>${b.cat}</b> (${b.area}) — TID: <b>${b.tid}</b> <span class="pill ${b.paid?'p-approved':'p-pending'}">${b.paid?'اپروو شدہ':'تصدیق باقی'}</span></div>
+      <div>${b.stars?`⭐ ${b.stars}/5 — شکریہ!`:[1,2,3,4,5].map(n=>`<button class="btn-gold" style="padding:3px 7px" onclick="rateB(${b.id},${n})">${n}★</button>`).join(" ")}</div>
+    </div>
+  `).join("");
+}
+function rateB(id,stars){writeB(readB().map(b=>b.id===id?{...b,stars}:b));renderUserBookings();}
+
+function submitWorkerProfile(e){
+  e.preventDefault();
+  const w=readW();
+  w.unshift({id:Date.now(),name:wpName.value.trim(),phone:wpPhone.value.trim(),cat:wpCat.value,areas:wpAreas.value.trim(),range:wpRange.value.trim(),pay:wpPay.value.trim(),status:"pending"});
+  writeW(w); wMsg.textContent="✅ پروفائل ایڈمن کے پاس منظوری کے لیے بھیج دیا گیا۔"; wMsg.style.display="block"; e.target.reset();
+}
+
+function adminAddWorker(e){
+  e.preventDefault();
+  const w=readW();
+  w.unshift({id:Date.now(),name:awName.value.trim(),phone:awPhone.value.trim(),cat:awCat.value,areas:awAreas.value.trim(),range:"مقامی",pay:awRange.value.trim()||"معاہدے کے مطابق",status:"approved"});
+  writeW(w); e.target.reset(); renderUserWorkers(); renderAdmin();
+}
+
+function renderAdmin(){
+  adminUnlocked = adminUnlocked || sessionStorage.getItem(K_ADM)==="1";
+  adminLoginBox.classList.toggle("hidden",adminUnlocked);
+  adminMenuBody.classList.toggle("hidden",!adminUnlocked);
+  logoutAllBtn.classList.toggle("hidden",!adminUnlocked && !localStorage.getItem(K_SES));
+  if(!adminUnlocked) return;
+
+  const c=cfg();
+  admOwner.value=c.owner; admPhone.value=c.phone; admWallet.value=c.wallet; admFee.value=c.fee;
+
+  const workers=readW();
+  admPending.innerHTML=workers.map(w=>`<tr><td>${w.name}</td><td>${w.phone}</td><td>${w.cat}</td><td>${w.areas}</td><td>${w.pay}</td><td><span class="pill ${w.status==='approved'?'p-approved':'p-pending'}">${w.status}</span> ${w.status!=='approved'?`<button onclick="approveW(${w.id})">منظور</button>`:""}</td></tr>`).join("");
+
+  const activeW=workers.filter(w=>w.status==="approved");
+  const bookings=readB();
+  admBookings.innerHTML=bookings.length?bookings.map(b=>`<tr><td>${b.customer}</td><td>${b.phone}</td><td>${b.cat} / ${b.area}</td><td>${b.wallet}: <b>${b.tid}</b></td><td>${b.paid?'<span class="pill p-approved">اپروو</span>':`<button onclick="approveB(${b.id})">اپروو کریں</button>`}</td><td><select id="ap-${b.id}">${activeW.map(w=>`<option value="${w.phone}">${w.name}</option>`).join("")}</select> <button class="btn-wa" onclick="waSend(${b.id})">واٹس ایپ</button></td></tr>`).join(""):`<tr><td colspan="6">ابھی کوئی بکنگ نہیں۔</td></tr>`;
+}
+function approveW(id){writeW(readW().map(w=>w.id===id?{...w,status:"approved"}:w));renderUserWorkers();renderAdmin();}
+function approveB(id){writeB(readB().map(b=>b.id===id?{...b,paid:true}:b));renderUserBookings();renderAdmin();}
+function waSend(id){
+  const b=readB().find(x=>x.id===id);
+  const p=document.getElementById("ap-"+id)?.value;
+  if(!b||!p) return;
+  const txt=`السلام علیکم! نیا آرڈر:\nکسٹمر: ${b.customer}\nفون: ${b.phone}\nسروس: ${b.cat}\nعلاقہ: ${b.area}\nTID: ${b.tid}`;
+  window.open(`https://wa.me/${p}?text=${encodeURIComponent(txt)}`,"_blank");
+}
+
+seed(); initSelects(); syncSessions(); renderFolders(); renderUserWorkers(); renderUserBookings();
+</script>
+</body>
+</html>
