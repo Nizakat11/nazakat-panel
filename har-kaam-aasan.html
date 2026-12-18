@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ہر کام آسان | کسٹمر و کاریگر پورٹل</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0d2622;--muted:#4b6b64;--accent:#0d8a68;--gold:#c9a96e;--danger:#b42318;--wa:#25d366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Noto Nastaliq Urdu',Arial,sans-serif;min-height:100vh;color:var(--ink);background:radial-gradient(circle at 15% 15%,rgba(201,169,110,.22),transparent 42%),linear-gradient(155deg,#081918 0%,#0f302c 48%,#184740 100%);line-height:1.75;padding-bottom:48px}
+  header{position:sticky;top:0;z-index:50;background:rgba(8,25,24,.94);color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:2px solid var(--gold)}
+  .brand{font-size:20px;font-weight:700}.brand span{color:#ebd29c}
+  .wrap{max-width:1120px;margin:22px auto;padding:0 14px}
+  .hero{background:linear-gradient(135deg,rgba(11,40,36,.92),rgba(13,105,82,.92));color:#fff;text-align:center;padding:42px 18px;border-radius:22px;margin-bottom:20px;border:1px solid rgba(235,210,156,.4)}
+  .hero h1{font-size:30px;margin-bottom:8px}
+  .panel{background:rgba(244,250,247,.97);border-radius:18px;padding:20px;margin-bottom:20px;box-shadow:0 14px 36px rgba(0,0,0,.22);border:1px solid rgba(201,169,110,.45)}
+  h2{font-size:20px;color:#0b2824;margin-bottom:12px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .row > *{flex:1;min-width:170px}
+  input,select,textarea,button{font-family:inherit;font-size:14px;border-radius:10px;border:1px solid #bfd3cc;padding:10px 12px}
+  textarea{min-height:74px;resize:vertical}
+  button{background:var(--accent);color:#fff;border:none;font-weight:700;cursor:pointer}
+  .btn-gold{background:var(--gold);color:#0b2321}.btn-danger{background:var(--danger);color:#fff}.btn-dark{background:#123430;color:#fff}
+  .hidden{display:none!important}
+  .folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+  .folder{background:linear-gradient(160deg,#fff,#dceee7);border:1px solid #9ec4b6;border-top:5px solid var(--gold);border-radius:6px 14px 14px 14px;padding:12px 8px;text-align:center;cursor:pointer;transition:transform .2s ease}
+  .folder:hover{transform:translateY(-4px)}
+  .folder.active{background:linear-gradient(155deg,#0d6952,#083d32);color:#fff}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .w-card{background:#fff;border:1px solid #d5e5de;border-radius:14px;padding:14px}
+  .pay-box{background:#eaf5f0;border:1px solid #8eb5a7;border-radius:12px;padding:12px;margin-bottom:12px;font-size:14px}
+  .msg{margin-top:10px;padding:10px 12px;border-radius:10px;background:#d1fae5;color:#065f46;font-weight:700;display:none}
+  .booking-item{background:#fff;border:1px solid #dce8e3;border-radius:12px;padding:12px;margin-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .badge{background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
+  .badge.ok{background:#d1fae5;color:#065f46}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">🟢 ہر کام <span>آسان</span></div>
+  <div class="row" style="flex:0 0 auto;min-width:auto">
+    <span id="userBadge" class="hidden" style="color:#ebd29c;font-size:13px;font-weight:700"></span>
+    <button id="loginBtn" class="btn-gold" onclick="openAuth()">نمبر سے لاگ ان</button>
+    <button id="logoutBtn" class="btn-danger hidden" onclick="logout()">لاگ آؤٹ</button>
+    <a href="admin.html"><button type="button" class="btn-dark">Admin</button></a>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>آپ کے شہر کا ہر کام، ایک جگہ</h1>
+    <p>موبائل نمبر سے لاگ ان کریں، اپنا فولڈر چنیں، 100 روپے کمیشن کا TID دیں اور کاریگر بک کریں۔</p>
+  </section>
+
+  <!-- لاگ ان پینل -->
+  <section class="panel" id="authPanel">
+    <h2>📱 موبائل نمبر سے لاگ ان (بغیر ای میل کے)</h2>
+    <form class="row" onsubmit="loginUser(event)">
+      <input id="uName" required placeholder="آپ کا نام">
+      <input id="uPhone" type="tel" required pattern="03[0-9]{9}" placeholder="موبائل نمبر (03XXXXXXXXX)">
+      <button type="submit">لاگ ان کریں</button>
+    </form>
+  </section>
+
+  <!-- فولڈرز اور دستیاب کاریگر -->
+  <section class="panel">
+    <h2>🗂️ سروس فولڈر اور شہر منتخب کریں</h2>
+    <div class="folders" id="folderGrid"></div>
+    <div class="row" style="margin-bottom:12px">
+      <input id="areaFilter" oninput="renderWorkers()" placeholder="علاقہ تلاش کریں (مثلاً نیو بس اسٹینڈ، لاڑکانہ)">
+      <button type="button" class="btn-dark" onclick="clearFilter()">سب دکھائیں</button>
+    </div>
+    <div class="cards" id="workersCards"></div>
+  </section>
+
+  <!-- کسٹمر بکنگ + 100 روپے کمیشن -->
+  <section class="panel" id="booking">
+    <h2>📝 کاریگر بک کریں (کمیشن ادائیگی)</h2>
+    <div class="pay-box" id="payInfo">کمیشن لوڈ ہو رہی ہے...</div>
+    <form class="row" onsubmit="submitBooking(event)" style="flex-direction:column">
+      <div class="row">
+        <input id="bName" required placeholder="آپ کا نام">
+        <input id="bPhone" type="tel" required placeholder="موبائل نمبر (03XXXXXXXXX)">
+      </div>
+      <div class="row">
+        <select id="bCat" required></select>
+        <input id="bArea" required placeholder="علاقہ / مکمل پتہ">
+      </div>
+      <div class="row">
+        <select id="bChannel" required></select>
+        <input id="bTid" required placeholder="ادائیگی کا TID / رسید نمبر">
+      </div>
+      <textarea id="bNotes" placeholder="کام کی تفصیل"></textarea>
+      <button type="submit">بکنگ اور TID جمع کریں</button>
+    </form>
+    <div id="bMsg" class="msg"></div>
+    <div id="myBookings"></div>
+  </section>
+
+  <!-- کاریگر سیلف رجسٹریشن -->
+  <section class="panel" id="worker">
+    <h2>🧰 کاریگر رجسٹریشن (ایڈمن منظوری کے لیے)</h2>
+    <form class="row" onsubmit="submitWorker(event)" style="flex-direction:column">
+      <div class="row">
+        <input id="wName" required placeholder="کاریگر / ٹھیکیدار کا نام">
+        <input id="wPhone" required placeholder="واٹس ایپ نمبر (923XXXXXXXXX)">
+      </div>
+      <div class="row">
+        <select id="wCat" required></select>
+        <input id="wArea" required placeholder="علاقہ و شہر (مثلاً لاڑکانہ)">
+      </div>
+      <input id="wRate" placeholder="تجربہ یا اندازاً چارج">
+      <button type="submit">پروفائل منظوری کے لیے بھیجیں</button>
+    </form>
+    <div id="wMsg" class="msg"></div>
+  </section>
+</div>
+
+<script>
+const PROVIDERS = ["ایزی پیسہ","جاز کیش","مائیکرو فائنس","ایچ بی ایل","یو بی ایل","عسکری","نیا پے","سادہ پے","او پے"];
+const CATEGORIES = [
+  {id:"bike-mech",title:"بائیک مکینک",ico:"🏍️"},{id:"car-mech",title:"کار مکینک",ico:"🚗"},
+  {id:"electrician",title:"الیکٹریشن",ico:"💡"},{id:"plumber",title:"پلمبر",ico:"🚰"},
+  {id:"mason",title:"مستری / میسن",ico:"🧱"},{id:"contractor",title:"ٹھیکیدار",ico:"📐"},
+  {id:"shuttering",title:"شٹرنگ والا",ico:"🪵"},{id:"painter",title:"پینٹر",ico:"🎨"},
+  {id:"cleaning",title:"صفائی",ico:"🧹"},{id:"ac",title:"اے سی ریپیئر",ico:"❄️"},
+  {id:"plots-builders",title:"پلاٹ و بلڈرز",ico:"🏗️"},{id:"societies",title:"سوسائٹیز",ico:"🏘️"},
+  {id:"home-svc",title:"گھر کی سروس",ico:"🏠"},{id:"personal-svc",title:"پرسنل سروس",ico:"🤝"},
+  {id:"tech",title:"موبائل / کمپیوٹر",ico:"📱"}
+];
+const KEY_W="hka_v3_workers",KEY_B="hka_v3_bookings",KEY_P="hka_v3_payment",KEY_U="hka_portal_user";
+let activeCat="";
+
+const readW=()=>JSON.parse(localStorage.getItem(KEY_W)||"[]");
+const writeW=d=>localStorage.setItem(KEY_W,JSON.stringify(d));
+const readB=()=>JSON.parse(localStorage.getItem(KEY_B)||"[]");
+const writeB=d=>localStorage.setItem(KEY_B,JSON.stringify(d));
+
+function initSelects(){
+  const opts=CATEGORIES.map(c=>`<option value="${c.title}">${c.title}</option>`).join("");
+  bCat.innerHTML=opts; wCat.innerHTML=opts;
+  const p=JSON.parse(localStorage.getItem(KEY_P)||'{"provider":"ایزی پیسہ","number":"03000000000","fee":100}');
+  bChannel.innerHTML=PROVIDERS.map(pr=>`<option value="${pr}" ${pr===p.provider?'selected':''}>${pr}</option>`).join("");
+  payInfo.innerHTML=`<b>کمیشن فیس: Rs ${p.fee||100}</b> — اکاؤنٹ: <b>${p.provider||"ایزی پیسہ"}</b> | نمبر: <b>${p.number||"ایڈمن سے لیں"}</b>`;
+}
+
+function openAuth(){authPanel.scrollIntoView({behavior:"smooth"});uName.focus();}
+function loginUser(e){
+  e.preventDefault();
+  const user={name:uName.value.trim(),phone:uPhone.value.trim()};
+  localStorage.setItem(KEY_U,JSON.stringify(user));
+  syncUser();
+}
+function logout(){localStorage.removeItem(KEY_U);syncUser();}
+function syncUser(){
+  const raw=localStorage.getItem(KEY_U);
+  if(raw){
+    const u=JSON.parse(raw);
+    userBadge.textContent=`👤 ${u.name} (${u.phone})`;
+    userBadge.classList.remove("hidden");
+    loginBtn.classList.add("hidden"); logoutBtn.classList.remove("hidden"); authPanel.classList.add("hidden");
+    bName.value=u.name; bPhone.value=u.phone;
+  }else{
+    userBadge.classList.add("hidden");
+    loginBtn.classList.remove("hidden"); logoutBtn.classList.add("hidden"); authPanel.classList.remove("hidden");
+  }
+}
+
+function renderFolders(){
+  folderGrid.innerHTML=CATEGORIES.map(c=>`
+    <div class="folder ${activeCat===c.title?'active':''}" onclick="pickCat('${c.title}')">
+      <div style="font-size:24px">${c.ico}</div>
+      <div><b>${c.title}</b></div>
+    </div>
+  `).join("");
+}
+function pickCat(t){activeCat=activeCat===t?"":t;bCat.value=activeCat||CATEGORIES[0].title;renderFolders();renderWorkers();}
+function clearFilter(){activeCat="";areaFilter.value="";renderFolders();renderWorkers();}
+
+function renderWorkers(){
+  const q=(areaFilter.value||"").trim().toLowerCase();
+  const list=readW().filter(w=>w.status==="approved"&&(!activeCat||w.cat===activeCat)&&(!q||(w.name+w.area+w.cat).toLowerCase().includes(q)));
+  workersCards.innerHTML=list.length?list.map(w=>`
+    <div class="w-card">
+      <b>${w.name}</b> — <small>${w.cat}</small>
+      <div>📍 ${w.area}</div>
+      <div>💬 ${w.rate||"معاہدے کے مطابق"}</div>
+      <div>⭐ ${w.stars||5}/5</div>
+      <button style="margin-top:8px;width:100%" onclick="selectWorkerForBooking('${w.cat}','${w.area.replace(/'/g,"")}')">اس کام کی بکنگ کریں</button>
+    </div>
+  `).join(""):`<p>اس فولڈر میں ابھی منظور شدہ کاریگر نہیں؛ آپ نیچے فارم بھر سکتے ہیں۔</p>`;
+}
+function selectWorkerForBooking(cat,area){bCat.value=cat;bArea.value=area;booking.scrollIntoView({behavior:"smooth"});}
+
+function submitBooking(e){
+  e.preventDefault();
+  const bookings=readB();
+  const item={
+    id:Date.now(),
+    customer:bName.value.trim(),phone:bPhone.value.trim(),
+    cat:bCat.value,area:bArea.value.trim(),
+    channel:bChannel.value,tid:bTid.value.trim(),
+    notes:bNotes.value.trim(),paid:false,stars:0,thanks:false
+  };
+  bookings.unshift(item); writeB(bookings);
+  bMsg.textContent="✅ بکنگ اور TID ایڈمن ڈیش بورڈ میں بھیج دی گئی ہے۔ تصدیق کے بعد کاریگر کو میسج جائے گا۔";
+  bMsg.style.display="block";
+  bTid.value=""; bNotes.value="";
+  renderMyBookings();
+}
+
+function renderMyBookings(){
+  const u=JSON.parse(localStorage.getItem(KEY_U)||"null");
+  const mine=readB().filter(b=>!u||b.phone===u.phone).slice(0,5);
+  myBookings.innerHTML=mine.map(b=>`
+    <div class="booking-item">
+      <div>
+        <b>${b.cat}</b> — ${b.area} <span class="badge ${b.paid?'ok':''}">${b.paid?'اپروو شدہ':'ایڈمن تصدیق باقی'}</span>
+        <div><small>TID: ${b.tid} (${b.channel})</small></div>
+      </div>
+      <div>
+        ${b.stars ? `⭐ ${b.stars}/5 — شکریہ!` : [1,2,3,4,5].map(n=>`<button class="btn-gold" style="padding:4px 8px" onclick="rateBooking(${b.id},${n})">${n}★</button>`).join(" ")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function rateBooking(id,stars){
+  writeB(readB().map(b=>b.id===id?{...b,stars,thanks:true}:b));
+  renderMyBookings();
+  alert("شکریہ! آپ کی ریٹنگ محفوظ ہو گئی۔");
+}
+
+function submitWorker(e){
+  e.preventDefault();
+  const workers=readW();
+  workers.unshift({
+    id:Date.now(),name:wName.value.trim(),phone:wPhone.value.trim(),
+    cat:wCat.value,area:wArea.value.trim(),rate:wRate.value.trim()||"معاہدے کے مطابق",
+    status:"pending",stars:0,thanks:false
+  });
+  writeW(workers);
+  wMsg.textContent="✅ آپ کی درخواست ایڈمن کے پاس پہنچ گئی ہے۔ منظوری کے بعد آپ کا نام لسٹ میں آئے گا۔";
+  wMsg.style.display="block";
+  e.target.reset();
+}
+
+initSelects(); syncUser(); renderFolders(); renderWorkers(); renderMyBookings();
+</script>
+</body>
+</html>
