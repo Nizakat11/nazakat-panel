@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Har Kaam Aasan | ہر کام آسان</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f7f6;
+ color:#18352d;
+}
+header{
+ background:#103e34;
+ color:white;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.logo{font-size:23px;font-weight:bold}
+select,button,input,textarea{
+ padding:12px;
+ border-radius:8px;
+ border:1px solid #ddd;
+ font-size:15px;
+}
+header select{background:white}
+.hero{
+ background:linear-gradient(135deg,#104b3e,#168b68);
+ color:white;
+ text-align:center;
+ padding:55px 15px;
+}
+.hero h1{font-size:35px}
+.hero p{font-size:18px}
+.container{
+ max-width:1050px;
+ margin:auto;
+ padding:25px 15px;
+}
+.search{
+ background:white;
+ padding:20px;
+ border-radius:14px;
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ box-shadow:0 3px 15px #0001;
+}
+.search input{flex:1;min-width:150px}
+button{
+ background:#14845f;
+ color:white;
+ border:none;
+ cursor:pointer;
+ font-weight:bold;
+}
+button:hover{background:#0c6449}
+h2{text-align:center;margin:35px 0 20px}
+.services{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:15px;
+}
+.service{
+ background:white;
+ padding:25px 10px;
+ text-align:center;
+ border-radius:13px;
+ cursor:pointer;
+ border:1px solid #e5eee9;
+}
+.service .emoji{font-size:35px}
+.service:hover{border-color:#168b68}
+.card{
+ background:white;
+ padding:22px;
+ border-radius:14px;
+ margin-top:25px;
+ box-shadow:0 3px 15px #0001;
+}
+.form{
+ display:grid;
+ gap:12px;
+}
+.form input,.form select,.form textarea{
+ width:100%;
+ background:white;
+}
+.form button{padding:14px}
+.roles{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+.role{
+ background:#e9f5ef;
+ border-radius:12px;
+ padding:20px;
+ text-align:center;
+}
+footer{
+ background:#103e34;
+ color:white;
+ text-align:center;
+ padding:25px;
+ margin-top:40px;
+}
+a{color:inherit}
+#message{
+ display:none;
+ padding:12px;
+ background:#e3f5e9;
+ color:#145a35;
+ border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🟢 Har Kaam Aasan</div>
+ <select id="language" onchange="changeLanguage()">
+  <option value="ur">اردو</option>
+  <option value="sd">سنڌي</option>
+  <option value="en">English</option>
+ </select>
+</header>
+
+<section class="hero">
+ <h1 id="title">ہر کام، ایک جگہ!</h1>
+ <p id="subtitle">اپنے شہر میں قابل اعتماد کاریگر تلاش کریں۔</p>
+ <button onclick="document.getElementById('booking').scrollIntoView()"
+ id="heroBtn">سروس بک کریں</button>
+</section>
+
+<main class="container">
+
+ <div class="search">
+  <input id="searchInput" placeholder="کون سی سروس چاہیے؟">
+  <select id="city">
+   <option value="Larkana">لاڑکانہ</option>
+   <option value="Karachi">کراچی</option>
+   <option value="Hyderabad">حیدرآباد</option>
+   <option value="Sukkur">سکھر</option>
+   <option value="Lahore">لاہور</option>
+   <option value="Islamabad">اسلام آباد</option>
+  </select>
+  <button onclick="searchService()" id="searchBtn">تلاش کریں</button>
+ </div>
+
+ <h2 id="serviceTitle">ہماری سروسز</h2>
+
+ <div class="services">
+  <div class="service" onclick="choose('Electrician')">
+   <div class="emoji">💡</div>
+   <h3 data-ur="الیکٹریشن" data-sd="اليڪٽريشن" data-en="Electrician">الیکٹریشن</h3>
+  </div>
+
+  <div class="service" onclick="choose('Plumber')">
+   <div class="emoji">🚰</div>
+   <h3 data-ur="پلمبر" data-sd="پلمبر" data-en="Plumber">پلمبر</h3>
+  </div>
+
+  <div class="service" onclick="choose('Mechanic')">
+   <div class="emoji">🏍️</div>
+   <h3 data-ur="بائیک مکینک" data-sd="موٽر سائيڪل مڪينڪ" data-en="Bike Mechanic">بائیک مکینک</h3>
+  </div>
+
+  <div class="service" onclick="choose('AC Repair')">
+   <div class="emoji">❄️</div>
+   <h3 data-ur="اے سی مکینک" data-sd="اي سي مڪينڪ" data-en="AC Repair">اے سی مکینک</h3>
+  </div>
+
+  <div class="service" onclick="choose('Painter')">
+   <div class="emoji">🎨</div>
+   <h3 data-ur="پینٹر" data-sd="رنگ ڪندڙ" data-en="Painter">پینٹر</h3>
+  </div>
+
+  <div class="service" onclick="choose('Cleaning')">
+   <div class="emoji">🧹</div>
+   <h3 data-ur="صفائی" data-sd="صفائي" data-en="Cleaning">صفائی</h3>
+  </div>
+ </div>
+
+ <section class="card" id="booking">
+  <h2 id="bookingTitle">کام کی بکنگ کریں</h2>
+  <form class="form" onsubmit="demoSubmit(event,'booking')">
+   <input id="customerName" required placeholder="آپ کا نام">
+   <input id="customerPhone" required type="tel" placeholder="موبائل نمبر">
+   <input id="serviceInput" required placeholder="کون سی سروس چاہیے؟">
+   <input id="area" required placeholder="علاقہ / شہر">
+   <textarea id="details" placeholder="کام کی تفصیل"></textarea>
+   <button type="submit" id="bookingBtn">بکنگ جمع کریں</button>
+  </form>
+ </section>
+
+ <section class="card">
+  <h2 id="joinTitle">ہمارے ساتھ شامل ہوں</h2>
+  <div class="roles">
+   <div class="role">
+    <h3 id="customerTitle">👤 گاہک</h3>
+    <p id="customerDesc">اپنی ضرورت کے مطابق کاریگر تلاش کریں۔</p>
+    <button onclick="document.getElementById('booking').scrollIntoView()" id="customerBtn">سروس حاصل کریں</button>
+   </div>
+
+   <div class="role">
+    <h3 id="workerTitle">🧰 کاریگر</h3>
+    <p id="workerDesc">اپنا کام رجسٹر کروائیں اور گاہک حاصل کریں۔</p>
+    <button onclick="document.getElementById('workerForm').scrollIntoView()" id="workerBtn">رجسٹر ہوں</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="card" id="workerForm">
+  <h2 id="registerTitle">کاریگر رجسٹریشن</h2>
+  <form class="form" onsubmit="demoSubmit(event,'worker')">
+   <input required placeholder="پورا نام">
+   <input required type="tel" placeholder="موبائل نمبر">
+   <select required id="workerService">
+    <option value="">سروس منتخب کریں</option>
+    <option>Electrician</option>
+    <option>Plumber</option>
+    <option>Mechanic</option>
+    <option>AC Repair</option>
+    <option>Painter</option>
+    <option>Cleaning</option>
+   </select>
+   <input required placeholder="شہر اور علاقہ">
+   <textarea placeholder="اپنے تجربے کی تفصیل"></textarea>
+   <button type="submit" id="registerBtn">رجسٹریشن جمع کریں</button>
+  </form>
+ </section>
+
+ <div id="message"></div>
+
+ <section class="card">
+  <h2 id="adminTitle">🔐 Admin Control</h2>
+  <p id="adminDesc">
+   اس ویب سائٹ کا مکمل انتظام صرف مالک کے پاس ہوگا۔
+  </p>
+  <p>Super Admin Panel کو محفوظ Backend کے ساتھ اگلے مرحلے میں منسلک کیا جائے گا۔</p>
+ </section>
+
+</main>
+
+<footer>
+ <h3>Har Kaam Aasan</h3>
+ <p id="footerText">ہر کام، ایک جگہ!</p>
+ <p>Pakistan 🇵🇰</p>
+</footer>
+
+<script>
+const translations={
+ur:{
+title:"ہر کام، ایک جگہ!",
+subtitle:"اپنے شہر میں قابل اعتماد کاریگر تلاش کریں۔",
+heroBtn:"سروس بک کریں",
+serviceTitle:"ہماری سروسز",
+searchBtn:"تلاش کریں",
+bookingTitle:"کام کی بکنگ کریں",
+bookingBtn:"بکنگ جمع کریں",
+joinTitle:"ہمارے ساتھ شامل ہوں",
+customerTitle:"👤 گاہک",
+customerDesc:"اپنی ضرورت کے مطابق کاریگر تلاش کریں۔",
+customerBtn:"سروس حاصل کریں",
+workerTitle:"🧰 کاریگر",
+workerDesc:"اپنا کام رجسٹر کروائیں اور گاہک حاصل کریں۔",
+workerBtn:"رجسٹر ہوں",
+registerTitle:"کاریگر رجسٹریشن",
+registerBtn:"رجسٹریشن جمع کریں",
+adminTitle:"🔐 Admin Control",
+adminDesc:"اس ویب سائٹ کا مکمل انتظام صرف مالک کے پاس ہوگا۔",
+footerText:"ہر کام، ایک جگہ!",
+direction:"rtl",
+success:"یہ صرف ڈیمو ہے۔ ابھی ڈیٹا محفوظ نہیں ہوا۔ Backend منسلک کرنا باقی ہے۔"
+},
+sd:{
+title:"هر ڪم، هڪ جاءِ!",
+subtitle:"پنهنجي شهر ۾ ڀروسي جوڳا ڪاريگر ڳوليو.",
+heroBtn:"سروس بڪ ڪريو",
+serviceTitle:"اسان جون خدمتون",
+searchBtn:"ڳوليو",
+bookingTitle:"ڪم جي بڪنگ ڪريو",
+bookingBtn:"بڪنگ جمع ڪريو",
+joinTitle:"اسان سان شامل ٿيو",
+customerTitle:"👤 گراهڪ",
+customerDesc:"پنهنجي ضرورت مطابق ڪاريگر ڳوليو.",
+customerBtn:"سروس حاصل ڪريو",
+workerTitle:"🧰 ڪاريگر",
+workerDesc:"پنهنجو ڪم رجسٽر ڪرايو.",
+workerBtn:"رجسٽر ٿيو",
+registerTitle:"ڪاريگر جي رجسٽريشن",
+registerBtn:"رجسٽريشن جمع ڪريو",
+adminTitle:"🔐 Admin Control",
+adminDesc:"هن ويب سائيٽ جو مڪمل اختيار صرف مالڪ وٽ هوندو.",
+footerText:"هر ڪم، هڪ جاءِ!",
+direction:"rtl",
+success:"هي صرف ڊيمو آهي. ڊيٽا اڃا محفوظ نه ٿي آهي."
+},
+en:{
+title:"Every Job, One Place!",
+subtitle:"Find trusted service providers in your city.",
+heroBtn:"Book a Service",
+serviceTitle:"Our Services",
+searchBtn:"Search",
+bookingTitle:"Book Your Job",
+bookingBtn:"Submit Booking",
+joinTitle:"Join Our Platform",
+customerTitle:"👤 Customer",
+customerDesc:"Find a worker for your needs.",
+customerBtn:"Get Service",
+workerTitle:"🧰 Worker",
+workerDesc:"Register your service and get customers.",
+workerBtn:"Register",
+registerTitle:"Worker Registration",
+registerBtn:"Submit Registration",
+adminTitle:"🔐 Admin Control",
+adminDesc:"Full control of this platform belongs only to its owner.",
+footerText:"Every Job, One Place!",
+direction:"ltr",
+success:"This is a demo. Data is not saved yet. Backend connection is required."
+}
+};
+
+function changeLanguage(){
+ const lang=document.getElementById("language").value;
+ const t=translations[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=t.direction;
+ document.querySelectorAll("[data-"+lang+"]").forEach(el=>{
+  el.textContent=el.getAttribute("data-"+lang);
+ });
+ Object.keys(t).forEach(key=>{
+  const el=document.getElementById(key);
+  if(el && key!=="direction" && key!=="success") el.textContent=t[key];
+ });
+}
+
+function choose(service){
+ document.getElementById("serviceInput").value=service;
+ document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+
+function searchService(){
+ const value=document.getElementById("searchInput").value;
+ if(value){
+  document.getElementById("serviceInput").value=value;
+  document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+ }else{
+  alert("Please enter a service name");
+ }
+}
+
+function demoSubmit(event,type){
+ event.preventDefault();
+ const lang=document.getElementById("language").value;
+ const msg=document.getElementById("message");
+ msg.textContent=translations[lang].success;
+ msg.style.display="block";
+ msg.scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
